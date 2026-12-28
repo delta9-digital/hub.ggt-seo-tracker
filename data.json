@@ -12,7 +12,7 @@
     {
       "dim": "SEO",
       "live": 6,
-      "staging": 7,
+      "staging": 7.5,
       "target": 8
     },
     {
@@ -24,7 +24,7 @@
     {
       "dim": "AEO",
       "live": 6,
-      "staging": 6,
+      "staging": 6.5,
       "target": 8
     },
     {
@@ -1257,6 +1257,10 @@
   "changelog": [
     {
       "date": "2026-12-28",
+      "text": "SEO audit tab now uses the Dec 28 audit as the source of truth for both sites; the Nov 20 audit and its reports were removed. Staging (new) re-scored SEO 7.5, GEO 7, AEO 6.5."
+    },
+    {
+      "date": "2026-12-28",
       "text": "Split the Audits tab into two tabs: SEO audit and UI/UX audit. Old #audits links open the SEO audit."
     },
     {
@@ -1286,22 +1290,11 @@
   ],
   "audits": [
     {
-      "id": "seo-2026-11-20",
+      "id": "seo-2026-12-28",
       "kind": "seo",
       "title": "SEO / GEO / AEO audit",
-      "date": "2026-11-20",
-      "nowDate": "2026-12-28",
-      "source": "SEO / GEO / AEO audit (Claude skill and plugin by Alex Labat)",
-      "reports": [
-        {
-          "label": "Production (current) audit",
-          "file": "audits/2026-11-20-production-audit.docx"
-        },
-        {
-          "label": "Production (current) + staging (new) audit",
-          "file": "audits/2026-11-20-production-and-staging-audit.docx"
-        }
-      ],
+      "date": "2026-12-28",
+      "method": "Browser crawl of every sitemap URL, 59 on production (current) and 64 on staging (new), plus redirect header checks and spot checks of the homepage, About, 5 posts and guides, and two city pages.",
       "sites": {
         "live": {
           "label": "Production (current)",
@@ -1312,35 +1305,37 @@
             "GEO": 5,
             "AEO": 6
           },
-          "summary": "Solid technical base: all 59 URLs return 200 with a self-canonical, unique title and description, and one H1. A strong Minnesota content library (18 posts, 3 guides, 24 city pages). Held back by near-duplicate city pages, nav and footer links that redirect, a weak brand entity for AI search (no Organization schema or social profiles, posts by an anonymous \"Rim\"), and almost no hemp content."
+          "scoreNote": "Same as before: the Dec 28 checks found the same issues on production (current). Hosting moved to GoDaddy cPanel on Dec 27; content is unchanged.",
+          "summary": "All 59 sitemap URLs return 200 with self-canonicals and descriptions. Held back by nav and footer links that redirect, 30 titles of 60+ characters, og:image missing on 32 pages, near-duplicate city pages, no Organization schema or sameAs, posts credited to \"Rim\", no reviews on the site, and a single hemp mention."
         },
         "staging": {
           "label": "Staging (new)",
           "host": "goinggreentstg.wpenginepowered.com",
-          "pages": 63,
+          "pages": 64,
           "scores": {
-            "SEO": 7,
+            "SEO": 7.5,
             "GEO": 7,
-            "AEO": 6
+            "AEO": 6.5
           },
-          "summary": "Keeps every URL that ranks today and fixes most of the structural problems on production (current): Organization schema with sameAs, Service and City schema, og:images, a real Get a Quote page, clean menu links and redirects for retired URLs. Two launch blockers on Nov 20: no hemp content, and the staging noindex/robots block must not carry over at launch."
+          "scoreNote": "Re-scored Dec 28. SEO up for the hemp page, alt text on every image and direct footer links. AEO up for hemp FAQs and a few more question headings. GEO unchanged: \"Rim\" in schema, no LinkedIn in sameAs, no license number.",
+          "summary": "All 64 URLs return 200 with one H1, a description, og:image and alt text on every page; Organization, Service and City schema; the hemp service page; and all 6 retired URLs redirect with a 301. Still open: long guide titles, the /annabis-… slug, near-duplicate city pages with Superior, WI and the cash line, \"Rim\" in schema, LinkedIn in sameAs, the license number, and the launch switches (indexing, canonicals, domain in schema)."
         }
       },
       "dimensions": [
         {
           "dim": "SEO",
-          "live": "Clean technical basics; duplicate city pages, internal redirects and long titles hold it back.",
-          "staging": "Same URLs and titles; much better schema and og:image coverage; new alt-text gaps; city pages still near-duplicate."
+          "live": "Clean basics, but nav and footer links redirect, 30 long titles, og:image missing on 32 pages and near-duplicate city pages.",
+          "staging": "Direct links, og:image and alt text everywhere, hemp page live. Still long guide titles, the typo slug, near-duplicate city pages and the launch switches."
         },
         {
           "dim": "GEO",
-          "live": "Strong founder story, but the brand entity and authorship are invisible to AI engines.",
-          "staging": "Organization schema with logo and sameAs; Google reviews on the homepage; author still \"Rim\"."
+          "live": "Founders named, but no Organization schema or sameAs, posts by \"Rim\", no reviews and no license number.",
+          "staging": "Organization with sameAs, reviews on the homepage, hemp in the entity. Still \"Rim\" in schema, no LinkedIn in sameAs, no license number."
         },
         {
           "dim": "AEO",
-          "live": "FAQPage schema in place; posts lack question headings and answer-first blocks.",
-          "staging": "FAQPage added to Get a Quote and Restock; posts still mostly lack question headings."
+          "live": "FAQPage on 2 pages; posts have 0 to 1 question headings; no HowTo.",
+          "staging": "FAQPage on 5 pages, hemp included; posts have 1 to 2 question headings; no HowTo or answer-first openings yet."
         }
       ],
       "sections": [
@@ -1351,15 +1346,11 @@
               "signal": "Indexability",
               "live": {
                 "s": "good",
-                "t": "robots.txt allows all crawlers and points to the sitemap. Every page is index, follow."
+                "t": "robots.txt allows all crawlers; every page index, follow."
               },
               "staging": {
-                "s": "critical",
-                "t": "robots.txt Disallow: / and noindex, nofollow on every page. Correct for staging, but it must not carry over at launch."
-              },
-              "now": {
                 "s": "attention",
-                "t": "Unchanged on both sites. Flip at launch (plan p0-3)."
+                "t": "robots.txt Disallow: / and noindex, nofollow on every page. Correct for staging; flip at launch."
               },
               "future": {
                 "s": "good",
@@ -1379,11 +1370,7 @@
               },
               "staging": {
                 "s": "attention",
-                "t": "No canonical on any page (Yoast drops them on noindex pages)."
-              },
-              "now": {
-                "s": "attention",
-                "t": "Same on both. Check they come back at launch."
+                "t": "None on any page (Yoast drops them on noindex pages)."
               },
               "future": {
                 "s": "good",
@@ -1397,15 +1384,11 @@
               "signal": "Title tags",
               "live": {
                 "s": "attention",
-                "t": "7 long titles: the 3 guides (89 to 106 chars) and 4 posts (83 to 113). One cut mid-phrase: \"…Build a Compliant B2B\"."
+                "t": "30 of 59 titles are 60+ chars (longest 113), the 3 guides among them. \"…Build a Compliant B2B\" is cut mid-phrase."
               },
               "staging": {
                 "s": "attention",
-                "t": "Three post titles shortened by dropping the brand suffix. The 3 guide titles are still 89 to 106 chars."
-              },
-              "now": {
-                "s": "attention",
-                "t": "Guides still 89 to 106 chars on staging (new) and the \"Compliant B2B\" title is still cut (plan p1-8). Strict count of titles of 60+ chars: 30 on each site."
+                "t": "30 of 64 titles are 60+ chars (longest 106); the 3 guides are still 89 to 106. \"Compliant B2B\" title still cut."
               },
               "future": {
                 "s": "good",
@@ -1419,15 +1402,11 @@
               "signal": "Meta descriptions",
               "live": {
                 "s": "good",
-                "t": "On 58 of 59 pages. Missing on /author/rim/; /flat-rate-transport/ is 77 chars."
+                "t": "On every sitemap page; /flat-rate-transport/ is 77 chars."
               },
               "staging": {
-                "s": null,
-                "t": "Not reported separately."
-              },
-              "now": {
                 "s": "good",
-                "t": "Every staging (new) page has one, none under 100 chars. Flat-rate on production (current) is still 77."
+                "t": "On every page, none under 100 chars."
               },
               "future": {
                 "s": "good",
@@ -1439,15 +1418,11 @@
               "signal": "H1 structure",
               "live": {
                 "s": "attention",
-                "t": "One H1 on 58 pages. /flat-rate-transport/ has none; the blog index H1 is \"Blog Posts\"."
+                "t": "/flat-rate-transport/ has no H1; the blog index H1 is \"Blog Posts\"."
               },
               "staging": {
                 "s": "good",
-                "t": "Flat-rate has an H1 and ~1,000 words; the resources H1 is \"Resources for Minnesota Cannabis Operators.\""
-              },
-              "now": {
-                "s": "good",
-                "t": "Exactly one H1 on all 64 staging (new) pages."
+                "t": "Exactly one H1 on all 64 pages."
               },
               "future": {
                 "s": "good",
@@ -1459,15 +1434,11 @@
               "signal": "Internal links to redirects",
               "live": {
                 "s": "critical",
-                "t": "Header, footer and schema link to /services/… and /contact/ paths that redirect. Nav \"Get a Quote\" points to the homepage."
+                "t": "Header and footer link to /services/… paths (one with a capital D) and /contact/, which redirect. Nav Get a Quote points to the homepage."
               },
               "staging": {
-                "s": "attention",
-                "t": "Menus link to final URLs, but footer service links pointed to /services/#anchors."
-              },
-              "now": {
                 "s": "good",
-                "t": "Staging (new) nav and footer link straight to the 5 service pages (hemp included); Get a Quote goes to /get-a-quote/. Production (current) unchanged."
+                "t": "Nav and footer link straight to the 5 service pages, hemp included; Get a Quote goes to /get-a-quote/."
               },
               "future": {
                 "s": "good",
@@ -1483,11 +1454,7 @@
               },
               "staging": {
                 "s": "good",
-                "t": "/contact-us/, /contact/, /cannabis-transport-locations-mn/, the old /services/… paths and /author/rim/ redirect. Status code not confirmed."
-              },
-              "now": {
-                "s": "good",
-                "t": "All 6 confirmed as 301 to the right target (plan p0-5)."
+                "t": "All 6 retired URLs return a 301 to the right target."
               },
               "future": {
                 "s": "good",
@@ -1506,11 +1473,7 @@
               },
               "staging": {
                 "s": "attention",
-                "t": "Carried over unchanged."
-              },
-              "now": {
-                "s": "attention",
-                "t": "Still 200 on staging (new), no 301 yet (plan p0-6)."
+                "t": "Same slug, still 200, no 301 yet."
               },
               "future": {
                 "s": "good",
@@ -1524,15 +1487,11 @@
               "signal": "Open Graph image",
               "live": {
                 "s": "attention",
-                "t": "Missing on all posts, guides, service pages, About and Contact."
+                "t": "Missing on 32 of 59 pages (posts, service pages, guides and more)."
               },
               "staging": {
                 "s": "good",
-                "t": "og:image on every page."
-              },
-              "now": {
-                "s": "good",
-                "t": "Every staging (new) page. Production (current) still missing on 32 of 59."
+                "t": "On every page."
               },
               "future": {
                 "s": "good",
@@ -1544,15 +1503,11 @@
               "signal": "Image alt text",
               "live": {
                 "s": "good",
-                "t": "None missing; the site uses very few images."
+                "t": "None missing (50 images in main content)."
               },
               "staging": {
-                "s": "attention",
-                "t": "Big gaps: homepage 25 of 31 images without alt, service pages ~19 of 22, city pages 10 of 15, posts 3 of 6."
-              },
-              "now": {
                 "s": "good",
-                "t": "Fixed: 0 of 419 images in main content are missing alt."
+                "t": "None missing (419 images in main content)."
               },
               "future": {
                 "s": "good",
@@ -1566,15 +1521,11 @@
               "signal": "Thin and utility pages",
               "live": {
                 "s": "attention",
-                "t": "/quote-thank-you/ and /author/rim/ are indexable; /flat-rate-transport/ has 102 words and no H1."
+                "t": "/quote-thank-you/ is indexable and in the sitemap; /flat-rate-transport/ has 105 words and no H1."
               },
               "staging": {
                 "s": "attention",
-                "t": "/quote-thank-you/ still exists and is in the page sitemap."
-              },
-              "now": {
-                "s": "attention",
-                "t": "Thank-you page is out of the staging (new) sitemap but still returns 200; noindex to confirm at launch (plan p0-7). /author/rim/ now redirects."
+                "t": "/quote-thank-you/ is out of the sitemap but still returns 200; noindex to confirm at launch. Flat-rate has ~1,170 words; /author/rim/ redirects."
               },
               "future": {
                 "s": "good",
@@ -1593,15 +1544,11 @@
               "signal": "City pages (24)",
               "live": {
                 "s": "critical",
-                "t": "~97% identical text once the city name is removed. Duluth page has a \"Duluth MC\" typo and lists Superior, WI."
+                "t": "Duluth and Winona share ~97% of their text once the city name is removed. Duluth has a \"Duluth MC\" typo and lists Superior, WI; the \"Cash or compliant\" line is on 20 pages."
               },
               "staging": {
                 "s": "critical",
-                "t": "Still ~96% identical. Typo fixed, but Superior, WI and the \"Cash or compliant return-to-sender\" line remain."
-              },
-              "now": {
-                "s": "critical",
-                "t": "Superior, WI still on Duluth; the \"Cash or compliant\" line is on 20 pages of each site (plan p1-9)."
+                "t": "~96% shared text. Typo fixed, but Superior, WI is still on Duluth and the \"Cash or compliant\" line is on 20 pages."
               },
               "future": {
                 "s": "good",
@@ -1618,15 +1565,11 @@
               "signal": "Hemp coverage",
               "live": {
                 "s": "missing",
-                "t": "One mention in total (FAQ #14). No page, heading, title or schema targets hemp."
+                "t": "One mention on the whole site (the FAQ)."
               },
               "staging": {
-                "s": "critical",
-                "t": "No hemp page, nothing hemp in any sitemap. Launch blocker."
-              },
-              "now": {
                 "s": "good",
-                "t": "Hemp service page on staging (new) (/hemp-transport-in-minnesota/, 730 words, Service + FAQPage schema); hemp on 12 staging (new) pages. Production (current) still has 1 mention."
+                "t": "Hemp service page (/hemp-transport-in-minnesota/, 730 words, Service + FAQPage schema); hemp on 12 pages."
               },
               "future": {
                 "s": "good",
@@ -1646,15 +1589,11 @@
               "signal": "Topical depth",
               "live": {
                 "s": "good",
-                "t": "18 Minnesota-specific posts plus 3 long guides: the main ranking asset."
+                "t": "18 Minnesota-specific posts and 3 long guides."
               },
               "staging": {
                 "s": "good",
-                "t": "All posts, guides and city pages keep their exact URLs and titles."
-              },
-              "now": {
-                "s": "good",
-                "t": "18 posts on both sites. No new posts published yet."
+                "t": "Same 18 posts and 3 guides at the same URLs."
               },
               "future": {
                 "s": "good",
@@ -1675,15 +1614,11 @@
               "signal": "Organization entity",
               "live": {
                 "s": "missing",
-                "t": "No Organization node; the hand-written LocalBusiness has no logo or sameAs."
+                "t": "No Organization node; a LocalBusiness block on the homepage only, no sameAs."
               },
               "staging": {
-                "s": "good",
-                "t": "Organization with legalName, logo, foundingDate, contactPoint, knowsAbout and sameAs (Facebook, Instagram, Google Maps)."
-              },
-              "now": {
                 "s": "attention",
-                "t": "Organization on every staging (new) page. LinkedIn is in the footer but still not in sameAs (plan p1-10)."
+                "t": "Organization on every page with sameAs (Facebook, Instagram, Google Maps). LinkedIn is in the footer but not in sameAs."
               },
               "future": {
                 "s": "good",
@@ -1698,15 +1633,11 @@
               "signal": "Service schema",
               "live": {
                 "s": "missing",
-                "t": "No Service schema on the service pages (homepage OfferCatalog only)."
+                "t": "Homepage OfferCatalog only; no Service schema on the service pages."
               },
               "staging": {
                 "s": "good",
-                "t": "OfferCatalog with Service entries on every page."
-              },
-              "now": {
-                "s": "good",
-                "t": "Service on all 64 staging (new) pages, Hemp Transport included."
+                "t": "Service on all 64 pages, Hemp Transport included."
               },
               "future": {
                 "s": "good",
@@ -1720,15 +1651,11 @@
               "signal": "Local signals",
               "live": {
                 "s": "attention",
-                "t": "areaServed Minnesota only. No GeoCoordinates, no Google Business Profile link."
+                "t": "areaServed Minnesota only; no GeoCoordinates or Maps link."
               },
               "staging": {
                 "s": "good",
                 "t": "City, Place and GeoCoordinates on the 24 city pages; Maps CID in sameAs."
-              },
-              "now": {
-                "s": "good",
-                "t": "Unchanged: City + GeoCoordinates on 24 pages."
               },
               "future": {
                 "s": "good",
@@ -1747,11 +1674,7 @@
               },
               "staging": {
                 "s": "attention",
-                "t": "JSON-LD @id, logo and URLs use goinggreentstg.wpenginepowered.com."
-              },
-              "now": {
-                "s": "attention",
-                "t": "Same. Search-replace on deploy (plan p0-4)."
+                "t": "JSON-LD uses goinggreentstg.wpenginepowered.com (search-replace at deploy)."
               },
               "future": {
                 "s": "good",
@@ -1770,15 +1693,11 @@
               "signal": "Article authorship",
               "live": {
                 "s": "critical",
-                "t": "All 18 posts by \"Rim\": no bio, Gravatar placeholder."
+                "t": "Article schema names Person \"Rim\" on 19 pages."
               },
               "staging": {
                 "s": "attention",
-                "t": "Visible byline now \"Going Green Transport\", but Article schema still names Person \"Rim\"."
-              },
-              "now": {
-                "s": "attention",
-                "t": "Person \"Rim\" still in the schema of 19 pages on both sites (plan p2-5)."
+                "t": "Visible byline reads \"Going Green Transport\", but the schema still names Person \"Rim\" on 19 pages."
               },
               "future": {
                 "s": "good",
@@ -1794,15 +1713,11 @@
               "signal": "Founders and story",
               "live": {
                 "s": "good",
-                "t": "About page names co-founders Jessica Hegge and Larissa Eller; woman-owned, minority-led, family-run."
+                "t": "Homepage and About name co-founders Jessica Hegge and Larissa Eller."
               },
               "staging": {
                 "s": "good",
-                "t": "Kept."
-              },
-              "now": {
-                "s": null,
-                "t": ""
+                "t": "Same, on the homepage and About."
               },
               "future": {
                 "s": "good",
@@ -1816,15 +1731,11 @@
               "signal": "Social proof",
               "live": {
                 "s": "missing",
-                "t": "No testimonials, logos or reviews, despite five-star Google reviews."
+                "t": "No reviews or testimonials on the homepage."
               },
               "staging": {
                 "s": "good",
-                "t": "\"What Licensed Operators Say\" shows Google reviews on the homepage."
-              },
-              "now": {
-                "s": null,
-                "t": ""
+                "t": "Google reviews and a testimonial on the homepage."
               },
               "future": {
                 "s": "good",
@@ -1838,15 +1749,11 @@
               "signal": "OCM license number",
               "live": {
                 "s": "missing",
-                "t": "Never shown, no link to the OCM license lookup."
+                "t": "Not shown on the homepage or About."
               },
               "staging": {
                 "s": "missing",
-                "t": "Still not shown anywhere."
-              },
-              "now": {
-                "s": null,
-                "t": "Not checked by the crawl."
+                "t": "Not shown on the homepage or About."
               },
               "future": {
                 "s": "good",
@@ -1861,15 +1768,11 @@
               "signal": "Rendered content",
               "live": {
                 "s": "attention",
-                "t": "NitroPack and scroll animations hide most homepage text until scroll (~52 words visible at load)."
+                "t": "Homepage H1 starts at opacity 0 and appears only after scrolling."
               },
               "staging": {
-                "s": null,
-                "t": "Not reported separately."
-              },
-              "now": {
-                "s": null,
-                "t": ""
+                "s": "good",
+                "t": "H1 visible at load."
               },
               "future": {
                 "s": null,
@@ -1886,15 +1789,11 @@
               "signal": "Direct answers and question headings",
               "live": {
                 "s": "attention",
-                "t": "Posts open with context, not a 40 to 60 word answer; 0 or 1 question headings per post."
+                "t": "Sample of 5 posts and guides: 0 to 1 question headings each; first paragraphs give background, not a direct answer."
               },
               "staging": {
                 "s": "attention",
-                "t": "Blog posts still mostly lack question headings."
-              },
-              "now": {
-                "s": null,
-                "t": ""
+                "t": "Same sample: 1 to 2 question headings each; first paragraphs unchanged."
               },
               "future": {
                 "s": "good",
@@ -1910,15 +1809,11 @@
               "signal": "FAQ schema",
               "live": {
                 "s": "good",
-                "t": "FAQPage on the homepage and the FAQ page."
+                "t": "FAQPage on 2 pages (homepage and FAQ)."
               },
               "staging": {
                 "s": "good",
-                "t": "Also added to Get a Quote and Dispensary Restock."
-              },
-              "now": {
-                "s": "good",
-                "t": "FAQPage on 5 staging (new) pages (hemp page included), 2 on production (current)."
+                "t": "FAQPage on 5 pages, the hemp page included."
               },
               "future": {
                 "s": "good",
@@ -1932,15 +1827,11 @@
               "signal": "HowTo schema",
               "live": {
                 "s": "missing",
-                "t": "Not used; the 3-step process and sample-submission post are candidates."
+                "t": "Not used."
               },
               "staging": {
-                "s": null,
-                "t": "Not reported separately."
-              },
-              "now": {
                 "s": "missing",
-                "t": "Not used on either site."
+                "t": "Not used."
               },
               "future": {
                 "s": "good",
