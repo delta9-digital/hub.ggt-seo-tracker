@@ -13,7 +13,7 @@ Everything on the page comes from `data.json`. Edit it on GitHub (pencil icon) a
 - **Redirect:** set `confirmed301` to `true` once `curl -I` shows a 301.
 - **Comparison row:** `status` is `good`, `launch`, `warn` or `bad`.
 - **Scores / crawl date:** `scores` and `meta.lastCrawl`.
-- **Audits tab:** `audits` is a list, one entry per audit; the tab shows the SEO audit first, then the UI/UX audit:
+- **Audit tabs:** `audits` is a list, one entry per audit, each shown on its own tab (SEO audit at `#seo-audit`, UI/UX audit at `#uiux-audit`; the old `#audits` link opens the SEO audit):
   - `kind: "seo"` (`seo-2026-11-20`): the Nov 20 SEO / GEO / AEO audit, original reports in `audits/`. `sites.live` / `sites.staging` hold scores and summaries; each signal under `sections[].rows` has `live`, `staging` and `now` cells, each `{s, t}` with `s` one of `good`, `attention`, `critical`, `missing` (or null). Update `now` and `nowDate` after a crawl.
   - `kind: "uiux"` (`uiux-2026-12-28`): the Dec 28 UI/UX audit. `overall`, `scores[]` (`area`, `live`, `staging`, `note`; the Change badge is worked out from the two numbers), `pages[]`, `accessibility` (`columns`, `rows[].values`, `notCovered`) and `fixes[]`.
   - Each fix points at a plan task by id (`task`), and the page shows that task's current status, so update the status in `plan`, not in the audit. Three UI/UX fixes reuse existing tasks (`p1-9`, `p2-5`, `p1-11`); the rest are `ux-` tasks.

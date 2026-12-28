@@ -12,7 +12,7 @@ page.on("pageerror", (e) => errors.push(String(e)));
 
 await page.goto(url, { waitUntil: "networkidle" });
 const tabs = await page.$$eval("nav.tabs button", (bs) => bs.map((b) => [b.dataset.tab, b.textContent.trim()]));
-let ok = tabs.length === 7;
+let ok = tabs.length === 8;
 for (const [id, label] of tabs) {
   await page.click(`nav.tabs button[data-tab="${id}"]`);
   const len = await page.$eval(`section#${id}`, (s) => (s.hidden ? -1 : s.innerText.trim().length));
