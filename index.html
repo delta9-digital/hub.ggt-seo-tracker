@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>GGT SEO Tracker: Staging vs Live and the Plan</title>
+<title>GGT SEO Tracker: Staging (new) vs Production (current) and the Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ h2{font:800 clamp(22px,3vw,30px)/1.1 'Bricolage Grotesque',sans-serif;margin:0 0
 .card{background:var(--paper);color:var(--ink);border-radius:18px;border:1px solid rgba(19,63,45,.12);box-shadow:0 24px 50px -28px rgba(0,0,0,.55);overflow:hidden}
 .card-h{background:var(--forest);color:var(--cream);padding:12px 18px;border-bottom:3px solid var(--highlight);display:flex;justify-content:space-between;align-items:center;font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .card-b{padding:18px}
-.score{display:flex;gap:18px;align-items:flex-end}
+.score{display:flex;gap:18px;align-items:flex-start}
 .score div{flex:1}
 .score .n{font:800 34px/1 'Bricolage Grotesque',sans-serif}
 .score .l{font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
@@ -81,7 +81,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .s-a-good{background:var(--highlight);color:var(--forest-deep)}
 .s-a-attention{background:#f1dfb5;color:#6b4a12}
 .s-a-critical{background:#f3cfc5;color:#7a2a17}
-.s-a-missing{background:transparent;color:#7a2a17;border:1px dashed #c2553d;padding:2px 8px}
+.s-a-missing{background:var(--paper);color:#7a2a17;border:1px dashed #c2553d;padding:2px 8px}
 .xscroll{overflow-x:auto}
 .audit td{width:28%}.audit td:first-child{width:16%}
 .dims td{width:42%}.dims td:first-child{width:16%}
@@ -100,14 +100,14 @@ footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55)
 <header>
   <div class="eyebrow">Going Green Transport · Website relaunch</div>
   <h1>SEO <span>tracker</span></h1>
-  <div class="tag">Staging vs live · Audits · SEO / GEO / AEO plan</div>
-  <p class="lede">Where the new site stands against the live one, and how far the 90-day improvement plan has come. All content on this page comes from <code>data.json</code>; change a status there and the page updates.</p>
+  <div class="tag">Staging (new) vs production (current) · Audits · SEO / GEO / AEO plan</div>
+  <p class="lede">Where staging (new) stands against production (current), and how far the 90-day improvement plan has come. All content on this page comes from <code>data.json</code>; change a status there and the page updates.</p>
   <div class="meta" id="meta"></div>
 </header>
 
 <nav class="tabs" role="tablist">
   <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
-  <button role="tab" data-tab="compare">Staging vs live</button>
+  <button role="tab" data-tab="compare">Staging (new) vs production (current)</button>
   <button role="tab" data-tab="audits">Audits</button>
   <button role="tab" data-tab="pages">Pages</button>
   <button role="tab" data-tab="plan">Plan</button>
@@ -127,7 +127,7 @@ footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55)
 </div>
 
 <script>
-const LABEL={"a-good":"Good","a-attention":"Needs attention","a-critical":"Critical","a-missing":"Missing",done:"Done",doing:"In progress",todo:"Not started",blocked:"Blocked",good:"Better on staging",launch:"Fix at launch",warn:"Needs work",bad:"Still an issue"};
+const LABEL={"a-good":"Good","a-attention":"Needs attention","a-critical":"Critical","a-missing":"Missing",done:"Done",doing:"In progress",todo:"Not started",blocked:"Blocked",good:"Better on staging (new)",launch:"Fix at launch",warn:"Needs work",bad:"Still an issue"};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const badge=s=>`<span class="badge s-${s}">${LABEL[s]||s}</span>`;
 const fmtDate=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
@@ -146,8 +146,8 @@ function renderOverview(d){
   <h2>Overview</h2><p class="sub">Scores are from the Nov 20 audit. Progress is counted from the plan tasks below.</p>
   <div class="grid g3" style="margin-bottom:16px">${d.scores.map(s=>`
     <div class="card"><div class="card-h"><span>${s.dim}</span><span>target ${s.target}/10</span></div><div class="card-b">
-      <div class="score"><div><div class="n">${s.live}</div><div class="l">Live</div></div><div><div class="n">${s.staging}</div><div class="l">Staging</div></div><div><div class="n" style="color:var(--olive)">${s.target}</div><div class="l">Target</div></div></div>
-      <div class="bar" title="Staging vs target"><i style="width:${s.staging*10}%"></i><b style="left:${s.target*10}%"></b></div>
+      <div class="score"><div><div class="n">${s.live}</div><div class="l">Production (current)</div></div><div><div class="n">${s.staging}</div><div class="l">Staging (new)</div></div><div><div class="n" style="color:var(--olive)">${s.target}</div><div class="l">Target</div></div></div>
+      <div class="bar" title="Staging (new) vs target"><i style="width:${s.staging*10}%"></i><b style="left:${s.target*10}%"></b></div>
     </div></div>`).join("")}</div>
   <div class="grid g4" style="margin-bottom:24px">
     <div class="card"><div class="card-b kpi"><div class="n">${pct(c.done,all.length)}%</div><div class="l">Plan tasks done (${c.done} of ${all.length})</div></div></div>
@@ -161,12 +161,12 @@ function renderOverview(d){
 }
 
 function renderCompare(d){
-  return `<h2>Staging vs live</h2><p class="sub">Site-wide signals from the crawl on ${fmtDate(d.meta.lastCrawl)}.</p>
+  return `<h2>Staging (new) vs production (current)</h2><p class="sub">Site-wide signals from the crawl on ${fmtDate(d.meta.lastCrawl)}.</p>
   <div class="legend">${["good","launch","warn","bad"].map(badge).join("")}</div>
   <div class="card"><div class="scroll"><table>
-  <thead><tr><th>Signal</th><th>Live</th><th>Staging</th><th>Status</th><th>Note</th></tr></thead>
+  <thead><tr><th>Signal</th><th>Production (current)</th><th>Staging (new)</th><th>Status</th><th>Note</th></tr></thead>
   <tbody>${d.comparison.map(r=>`<tr><td><strong>${esc(r.signal)}</strong></td><td>${esc(r.live)}</td><td>${esc(r.staging)}</td><td>${badge(r.status)}</td><td class="note">${esc(r.note||"")}</td></tr>`).join("")}</tbody></table></div></div>
-  <h2 style="margin-top:32px">Redirects to confirm</h2><p class="sub">Retired live URLs and where staging sends them. Flip <code>confirmed301</code> to true once a header check shows 301.</p>
+  <h2 style="margin-top:32px">Redirects to confirm</h2><p class="sub">Retired production (current) URLs and where staging (new) sends them. Flip <code>confirmed301</code> to true once a header check shows 301.</p>
   <div class="card"><table><thead><tr><th>From</th><th>To</th><th>301 confirmed</th></tr></thead>
   <tbody>${d.redirects.map(r=>`<tr><td class="mono">${esc(r.from)}</td><td class="mono">${esc(r.to)}</td><td>${badge(r.confirmed301?"done":"todo")}</td></tr>`).join("")}</tbody></table></div>`;
 }
@@ -179,15 +179,15 @@ function renderAudits(d){
     <div class="score"><div><div class="total">${sum(S[k].scores)}<small>/30</small></div><div class="l">Combined</div></div>${dims.map(x=>`<div><div class="n">${S[k].scores[x]}</div><div class="l">${x}</div></div>`).join("")}</div>
     <p class="note" style="margin:14px 0 0">${esc(S[k].summary)}</p></div></div>`;
   const open=r=>r.now&&r.now.s&&r.now.s!=="good";
-  return `<h2>Audits: production vs staging</h2><p class="sub">The ${fmtDate(a.date)} ${esc(a.source)}, run on both sites. The last column is what the ${fmtDate(a.nowDate)} crawl and spot checks show now on staging (the site that launches), with production where it differs.</p>
+  return `<h2>Audits: production (current) vs staging (new)</h2><p class="sub">The ${fmtDate(a.date)} ${esc(a.source)}, run on both sites. The last column is what the ${fmtDate(a.nowDate)} crawl and spot checks show now on staging (new), the site that launches, with production (current) where it differs.</p>
   <p class="dl">${a.reports.map(r=>`<a href="${esc(r.file)}" download>${esc(r.label)} (.docx)</a>`).join("")}</p>
   <div class="grid g2" style="margin-bottom:16px">${site("live")}${site("staging")}</div>
-  <div class="card audit dims" style="margin-bottom:24px"><div class="xscroll"><table><thead><tr><th>Dimension</th><th>Production</th><th>Staging</th></tr></thead><tbody>
+  <div class="card audit dims" style="margin-bottom:24px"><div class="xscroll"><table><thead><tr><th>Dimension</th><th>Production (current)</th><th>Staging (new)</th></tr></thead><tbody>
   ${a.dimensions.map(x=>`<tr><td><strong>${x.dim}</strong></td><td><strong>${S.live.scores[x.dim]}/10</strong><span class="f">${esc(x.live)}</span></td><td><strong>${S.staging.scores[x.dim]}/10</strong><span class="f">${esc(x.staging)}</span></td></tr>`).join("")}</tbody></table></div></div>
   <div class="controls"><select id="af" aria-label="Show signals"><option value="">All ${a.sections.reduce((n,s)=>n+s.rows.length,0)} signals</option><option value="open">Still open now</option><option value="fixed">Fixed since the audit</option></select></div>
   <div class="legend">${["a-good","a-attention","a-critical","a-missing"].map(badge).join("")}</div>
   <div id="arows">${a.sections.map((sec,i)=>`<div class="card audit" data-sec="${i}" style="margin-bottom:18px"><div class="card-h"><span>${esc(sec.title)}</span><span></span></div><div class="xscroll"><table>
-    <thead><tr><th>Signal</th><th>Production · ${fmtDate(a.date)}</th><th>Staging · ${fmtDate(a.date)}</th><th>Now · ${fmtDate(a.nowDate)}</th></tr></thead><tbody>
+    <thead><tr><th>Signal</th><th>Production (current) · ${fmtDate(a.date)}</th><th>Staging (new) · ${fmtDate(a.date)}</th><th>Now · ${fmtDate(a.nowDate)}</th></tr></thead><tbody>
     ${sec.rows.map(r=>`<tr data-open="${open(r)}" data-fixed="${!!(r.now&&r.now.s==="good"&&r.staging&&r.staging.s&&r.staging.s!=="good")}"><td><strong>${esc(r.signal)}</strong></td>${cell(r.live)}${cell(r.staging)}${cell(r.now,"now")}</tr>`).join("")}
     </tbody></table></div></div>`).join("")}</div>`;
 }
@@ -202,8 +202,8 @@ function renderPages(d){
   const types=[...new Set(d.pages.map(p=>p.type))];
   return `<h2>Pages</h2><p class="sub">Every URL in either sitemap, with visible word counts. Blank means the page does not exist on that site.</p>
   <div class="controls"><input id="pq" placeholder="Filter by URL" aria-label="Filter pages"><select id="pt" aria-label="Page type"><option value="">All types</option>${types.map(t=>`<option>${esc(t)}</option>`).join("")}</select>
-  <select id="ps" aria-label="Where"><option value="">Both sites</option><option value="new">New on staging</option><option value="gone">Live only</option><option value="note">Has a note</option></select></div>
-  <div class="card"><div class="scroll"><table><thead><tr><th>URL</th><th>Type</th><th class="num">Live words</th><th class="num">Staging words</th><th>Note</th></tr></thead><tbody id="pbody"></tbody></table></div></div>`;
+  <select id="ps" aria-label="Where"><option value="">Both sites</option><option value="new">Only on staging (new)</option><option value="gone">Only on production (current)</option><option value="note">Has a note</option></select></div>
+  <div class="card"><div class="scroll"><table><thead><tr><th>URL</th><th>Type</th><th class="num">Production (current) words</th><th class="num">Staging (new) words</th><th>Note</th></tr></thead><tbody id="pbody"></tbody></table></div></div>`;
 }
 function fillPages(d){
   const q=document.getElementById("pq").value.toLowerCase(), t=document.getElementById("pt").value, s=document.getElementById("ps").value;
@@ -246,7 +246,7 @@ function tabs(){
 }
 
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
-  document.getElementById("meta").innerHTML=`Last crawl ${fmtDate(d.meta.lastCrawl)} · Updated ${fmtDate(d.meta.lastUpdated)} · <a href="${d.meta.live}">live</a> · <a href="${d.meta.staging}">staging</a>`;
+  document.getElementById("meta").innerHTML=`Last crawl ${fmtDate(d.meta.lastCrawl)} · Updated ${fmtDate(d.meta.lastUpdated)} · <a href="${d.meta.live}">production (current)</a> · <a href="${d.meta.staging}">staging (new)</a>`;
   overview.innerHTML=renderOverview(d); compare.innerHTML=renderCompare(d); audits.innerHTML=renderAudits(d); pages.innerHTML=renderPages(d);
   plan.innerHTML=renderPlan(d); content.innerHTML=renderContent(d); log.innerHTML=renderLog(d);
   ["pq","pt","ps"].forEach(id=>document.getElementById(id).addEventListener("input",()=>fillPages(d)));

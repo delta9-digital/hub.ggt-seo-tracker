@@ -34,21 +34,21 @@
       "live": "59",
       "staging": "64",
       "status": "good",
-      "note": "All 59 live URLs kept or redirected; 8 new pages."
+      "note": "All 59 production (current) URLs kept or redirected; 8 new pages."
     },
     {
       "signal": "Indexing",
       "live": "index, follow; robots.txt allows all",
       "staging": "noindex, nofollow; robots.txt Disallow: /",
       "status": "launch",
-      "note": "Correct for staging. Must flip at launch."
+      "note": "Correct for staging (new). Must flip at launch."
     },
     {
       "signal": "Canonical tags",
       "live": "Self-referencing on every page",
       "staging": "None (Yoast drops them on noindex)",
       "status": "launch",
-      "note": "Verify they return on production."
+      "note": "Verify they come back at launch."
     },
     {
       "signal": "Domain in schema",
@@ -132,7 +132,7 @@
       "live": "Indexable",
       "staging": "Still 200, in sitemap",
       "status": "warn",
-      "note": "Noindex for production."
+      "note": "Noindex at launch."
     },
     {
       "signal": "Typo slug /annabis-...",
@@ -194,14 +194,14 @@
       "type": "Homepage",
       "live": 1038,
       "staging": 2341,
-      "note": "Staging: Five Services, Google reviews, hero quote form. Live text is mostly hidden by scroll animation (52 words visible at load)."
+      "note": "Staging (new): Five Services, Google reviews, hero quote form. Production (current) text is mostly hidden by scroll animation (52 words visible at load)."
     },
     {
       "path": "/services/",
       "type": "Service hub",
       "live": 532,
       "staging": 567,
-      "note": "Hemp added on staging."
+      "note": "Hemp added on staging (new)."
     },
     {
       "path": "/cultivation-production-in-minnesota/",
@@ -229,49 +229,49 @@
       "type": "Service",
       "live": null,
       "staging": 1079,
-      "note": "New on staging. FAQPage schema."
+      "note": "New on staging (new). FAQPage schema."
     },
     {
       "path": "/hemp-transport-in-minnesota/",
       "type": "Service",
       "live": null,
       "staging": 730,
-      "note": "New on staging. Title 58 chars, FAQPage + Service schema, 28 hemp mentions."
+      "note": "New on staging (new). Title 58 chars, FAQPage + Service schema, 28 hemp mentions."
     },
     {
       "path": "/flat-rate-transport/",
       "type": "Pricing",
       "live": 105,
       "staging": 1168,
-      "note": "Live has no H1. Staging fixed."
+      "note": "Production (current) has no H1. Fixed on staging (new)."
     },
     {
       "path": "/on-demand-transport/",
       "type": "Pricing",
       "live": null,
       "staging": 1020,
-      "note": "New on staging."
+      "note": "New on staging (new)."
     },
     {
       "path": "/how-it-works/",
       "type": "Process",
       "live": null,
       "staging": 1303,
-      "note": "New on staging."
+      "note": "New on staging (new)."
     },
     {
       "path": "/how-it-works/regional-routes/",
       "type": "Process",
       "live": null,
       "staging": 1344,
-      "note": "New on staging."
+      "note": "New on staging (new)."
     },
     {
       "path": "/partner-program/",
       "type": "Company",
       "live": null,
       "staging": 498,
-      "note": "New on staging."
+      "note": "New on staging (new)."
     },
     {
       "path": "/about-us/",
@@ -292,7 +292,7 @@
       "type": "Contact",
       "live": 306,
       "staging": null,
-      "note": "Redirects to /get-a-quote/ on staging. Confirm it is a 301."
+      "note": "Redirects to /get-a-quote/ on staging (new). Confirm it is a 301."
     },
     {
       "path": "/cannabis-transport-faq/",
@@ -313,21 +313,21 @@
       "type": "Locations hub",
       "live": 120,
       "staging": null,
-      "note": "Redirects to /locations/ on staging. Confirm it is a 301."
+      "note": "Redirects to /locations/ on staging (new). Confirm it is a 301."
     },
     {
       "path": "/cannabis-transport-resources/",
       "type": "Blog index",
       "live": 903,
       "staging": 1305,
-      "note": "H1 fixed on staging."
+      "note": "H1 fixed on staging (new)."
     },
     {
       "path": "/quote-thank-you/",
       "type": "Utility",
       "live": 86,
       "staging": null,
-      "note": "Still 200 on staging and not noindexed for production. Set noindex, drop from sitemap."
+      "note": "Still 200 on staging (new) and not noindexed for launch. Set noindex, drop from sitemap."
     },
     {
       "path": "/privacy-policy-2/",
@@ -676,31 +676,31 @@
             },
             {
               "id": "p0-2",
-              "text": "Publish the hemp service page on staging",
+              "text": "Publish the hemp service page on staging (new)",
               "status": "done",
               "owner": "Joshua",
-              "note": "Live on staging at /hemp-transport-in-minnesota/ (Dec 28 crawl)."
+              "note": "Published on staging (new) at /hemp-transport-in-minnesota/ (Dec 28 crawl)."
             },
             {
               "id": "p0-3",
-              "text": "Production indexable: Reading setting unchecked, robots.txt allows all, no noindex meta",
+              "text": "Indexable at launch: Reading setting unchecked, robots.txt allows all, no noindex meta",
               "status": "todo",
               "owner": "Joshua",
-              "note": "Staging correctly blocks everything today."
+              "note": "Staging (new) correctly blocks everything today."
             },
             {
               "id": "p0-4",
               "text": "Domain search-replace: schema, logo and canonicals use goinggreentransport.com",
               "status": "todo",
               "owner": "Joshua",
-              "note": "Staging JSON-LD still references wpenginepowered.com (expected until deploy)."
+              "note": "Staging (new) JSON-LD still references wpenginepowered.com (expected until deploy)."
             },
             {
               "id": "p0-5",
               "text": "Confirm redirects are 301: /contact-us/, /contact/, /cannabis-transport-locations-mn/, /author/rim/, /services/... paths",
               "status": "doing",
               "owner": "Joshua",
-              "note": "Redirects exist on staging; status code not yet confirmed as 301."
+              "note": "Redirects exist on staging (new); status code not yet confirmed as 301."
             },
             {
               "id": "p0-6",
@@ -721,7 +721,7 @@
           "tasks": [
             {
               "id": "p0-8",
-              "text": "Crawl production: every old URL returns 200 or a single 301",
+              "text": "Crawl the launched site: every old URL returns 200 or a single 301",
               "status": "todo",
               "owner": "Joshua"
             },
@@ -773,7 +773,7 @@
     {
       "id": "p1",
       "title": "Phase 1: Days 1-30",
-      "goal": "Technical fixes from the staging crawl, and hemp as a fifth service.",
+      "goal": "Technical fixes from the staging (new) crawl, and hemp as a fifth service.",
       "groups": [
         {
           "name": "Hemp pillar",
@@ -789,7 +789,7 @@
               "text": "Hemp Service schema, sitewide OfferCatalog and knowsAbout",
               "status": "done",
               "owner": "Joshua",
-              "note": "Hemp Transport offer and knowsAbout hemp found in staging JSON-LD."
+              "note": "Hemp Transport offer and knowsAbout hemp found in staging (new) JSON-LD."
             },
             {
               "id": "p1-3",
@@ -821,7 +821,7 @@
               "text": "Alt text on every meaningful image; alt=\"\" on decorative",
               "status": "done",
               "owner": "Joshua",
-              "note": "Dec 28 crawl: no image on staging is missing an alt attribute."
+              "note": "Dec 28 crawl: no image on staging (new) is missing an alt attribute."
             },
             {
               "id": "p1-7",
@@ -841,7 +841,7 @@
               "text": "Remove \"Superior, WI\" from Duluth and resolve the city-page \"cash\" line",
               "status": "todo",
               "owner": "Joshua",
-              "note": "Both still on staging Duluth page."
+              "note": "Both still on the staging (new) Duluth page."
             }
           ]
         },
@@ -943,7 +943,7 @@
               "text": "Link hemp pages from the manufacturer guide and infused-products post",
               "status": "doing",
               "owner": "Joshua",
-              "note": "Both pages now mention hemp on staging; confirm the links."
+              "note": "Both pages now mention hemp on staging (new); confirm the links."
             }
           ]
         }
@@ -1156,11 +1156,11 @@
   "changelog": [
     {
       "date": "2026-12-28",
-      "text": "Added the Nov 20 production and staging audits as a side-by-side comparison, with what the Dec 28 crawl shows now."
+      "text": "Added the Nov 20 production (current) and staging (new) audits as a side-by-side comparison, with what the Dec 28 crawl shows now."
     },
     {
       "date": "2026-12-28",
-      "text": "Tracker created. Recrawled live (59 URLs) and staging (64 URLs). Hemp page, hemp schema, Five Services and footer links confirmed done on staging."
+      "text": "Tracker created. Recrawled production (current) (59 URLs) and staging (new) (64 URLs). Hemp page, hemp schema, Five Services and footer links confirmed done on staging (new)."
     },
     {
       "date": "2026-11-21",
@@ -1168,7 +1168,7 @@
     },
     {
       "date": "2026-11-20",
-      "text": "Full SEO/GEO/AEO audit of live and staging."
+      "text": "Full SEO/GEO/AEO audit of production (current) and staging (new)."
     }
   ],
   "audits": {
@@ -1177,17 +1177,17 @@
     "source": "SEO / GEO / AEO audit (Claude skill and plugin by Alex Labat)",
     "reports": [
       {
-        "label": "Production audit (live only)",
+        "label": "Production (current) audit",
         "file": "audits/2026-11-20-production-audit.docx"
       },
       {
-        "label": "Production + staging audit",
+        "label": "Production (current) + staging (new) audit",
         "file": "audits/2026-11-20-production-and-staging-audit.docx"
       }
     ],
     "sites": {
       "live": {
-        "label": "Production",
+        "label": "Production (current)",
         "host": "goinggreentransport.com",
         "pages": 59,
         "scores": {
@@ -1198,7 +1198,7 @@
         "summary": "Solid technical base: all 59 URLs return 200 with a self-canonical, unique title and description, and one H1. A strong Minnesota content library (18 posts, 3 guides, 24 city pages). Held back by near-duplicate city pages, nav and footer links that redirect, a weak brand entity for AI search (no Organization schema or social profiles, posts by an anonymous \"Rim\"), and almost no hemp content."
       },
       "staging": {
-        "label": "Staging",
+        "label": "Staging (new)",
         "host": "goinggreentstg.wpenginepowered.com",
         "pages": 63,
         "scores": {
@@ -1206,7 +1206,7 @@
           "GEO": 7,
           "AEO": 6
         },
-        "summary": "Keeps every URL that ranks today and fixes most of production's structural problems: Organization schema with sameAs, Service and City schema, og:images, a real Get a Quote page, clean menu links and redirects for retired URLs. Two launch blockers on Nov 20: no hemp content, and the staging noindex/robots block must not carry over to production."
+        "summary": "Keeps every URL that ranks today and fixes most of the structural problems on production (current): Organization schema with sameAs, Service and City schema, og:images, a real Get a Quote page, clean menu links and redirects for retired URLs. Two launch blockers on Nov 20: no hemp content, and the staging noindex/robots block must not carry over at launch."
       }
     },
     "dimensions": [
@@ -1238,7 +1238,7 @@
             },
             "staging": {
               "s": "critical",
-              "t": "robots.txt Disallow: / and noindex, nofollow on every page. Correct for staging, but it must not ship to production."
+              "t": "robots.txt Disallow: / and noindex, nofollow on every page. Correct for staging, but it must not carry over at launch."
             },
             "now": {
               "s": "attention",
@@ -1257,7 +1257,7 @@
             },
             "now": {
               "s": "attention",
-              "t": "Same on both. Check they come back on production."
+              "t": "Same on both. Check they come back at launch."
             }
           },
           {
@@ -1272,7 +1272,7 @@
             },
             "now": {
               "s": "attention",
-              "t": "Guides still 89 to 106 chars on staging and the \"Compliant B2B\" title is still cut (plan p1-8). Strict count of titles of 60+ chars: 30 on each site."
+              "t": "Guides still 89 to 106 chars on staging (new) and the \"Compliant B2B\" title is still cut (plan p1-8). Strict count of titles of 60+ chars: 30 on each site."
             }
           },
           {
@@ -1287,7 +1287,7 @@
             },
             "now": {
               "s": "good",
-              "t": "Every staging page has one, none under 100 chars. Live flat-rate is still 77."
+              "t": "Every staging (new) page has one, none under 100 chars. Flat-rate on production (current) is still 77."
             }
           },
           {
@@ -1302,7 +1302,7 @@
             },
             "now": {
               "s": "good",
-              "t": "Exactly one H1 on all 64 staging pages."
+              "t": "Exactly one H1 on all 64 staging (new) pages."
             }
           },
           {
@@ -1317,7 +1317,7 @@
             },
             "now": {
               "s": "good",
-              "t": "Staging nav and footer link straight to the 5 service pages (hemp included); Get a Quote goes to /get-a-quote/. Live unchanged."
+              "t": "Staging (new) nav and footer link straight to the 5 service pages (hemp included); Get a Quote goes to /get-a-quote/. Production (current) unchanged."
             }
           },
           {
@@ -1347,7 +1347,7 @@
             },
             "now": {
               "s": "attention",
-              "t": "Still 200 on staging, no 301 yet (plan p0-6)."
+              "t": "Still 200 on staging (new), no 301 yet (plan p0-6)."
             }
           },
           {
@@ -1362,7 +1362,7 @@
             },
             "now": {
               "s": "good",
-              "t": "Every staging page. Live still missing on 32 of 59."
+              "t": "Every staging (new) page. Production (current) still missing on 32 of 59."
             }
           },
           {
@@ -1392,7 +1392,7 @@
             },
             "now": {
               "s": "attention",
-              "t": "Thank-you page is out of the staging sitemap but still returns 200; noindex to confirm on production (plan p0-7). /author/rim/ now redirects."
+              "t": "Thank-you page is out of the staging (new) sitemap but still returns 200; noindex to confirm at launch (plan p0-7). /author/rim/ now redirects."
             }
           }
         ]
@@ -1423,11 +1423,11 @@
             },
             "staging": {
               "s": "critical",
-              "t": "No hemp page on staging, nothing hemp in any sitemap. Launch blocker."
+              "t": "No hemp page, nothing hemp in any sitemap. Launch blocker."
             },
             "now": {
               "s": "good",
-              "t": "Hemp service page on staging (/hemp-transport-in-minnesota/, 730 words, Service + FAQPage schema); hemp on 12 staging pages. Live still has 1 mention."
+              "t": "Hemp service page on staging (new) (/hemp-transport-in-minnesota/, 730 words, Service + FAQPage schema); hemp on 12 staging (new) pages. Production (current) still has 1 mention."
             }
           },
           {
@@ -1462,7 +1462,7 @@
             },
             "now": {
               "s": "attention",
-              "t": "Organization on every staging page. LinkedIn is in the footer but still not in sameAs (plan p1-10)."
+              "t": "Organization on every staging (new) page. LinkedIn is in the footer but still not in sameAs (plan p1-10)."
             }
           },
           {
@@ -1477,7 +1477,7 @@
             },
             "now": {
               "s": "good",
-              "t": "Service on all 64 staging pages, Hemp Transport included."
+              "t": "Service on all 64 staging (new) pages, Hemp Transport included."
             }
           },
           {
@@ -1622,7 +1622,7 @@
             },
             "now": {
               "s": "good",
-              "t": "FAQPage on 5 staging pages (hemp page included), 2 on live."
+              "t": "FAQPage on 5 staging (new) pages (hemp page included), 2 on production (current)."
             }
           },
           {
