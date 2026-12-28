@@ -978,12 +978,13 @@
             },
             {
               "id": "nav-2",
-              "text": "Move How It Works and Regional Routes into the Pricing dropdown",
+              "text": "Turn How It Works into the Pricing page at /pricing/: pricing cards on top, How It Works section, comparison table; Pricing links to it and the dropdown items stay",
               "status": "todo",
               "owner": "Joshua",
               "tags": [
                 "Nav plan"
-              ]
+              ],
+              "note": "Decided Dec 28. /how-it-works/ is not on production (current), so the move costs no rankings."
             },
             {
               "id": "nav-3",
@@ -1043,7 +1044,25 @@
             },
             {
               "id": "nav-9",
-              "text": "Verify: 24 city links in the page source on every template, nav inlink to every city in the crawl, no wrap at 1280px",
+              "text": "Verify: 24 city links in the page source on every template, nav inlink to every city in the crawl, both /how-it-works/ paths 301 to /pricing/, no wrap at 1280px",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan"
+              ]
+            },
+            {
+              "id": "nav-10",
+              "text": "301 /how-it-works/ and /how-it-works/regional-routes/ to /pricing/ and /pricing/regional-routes/; update every internal link",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan"
+              ]
+            },
+            {
+              "id": "nav-11",
+              "text": "Pricing FAQ answers from Hans, plus Offer ($150, $250) and FAQPage schema on /pricing/",
               "status": "todo",
               "owner": "Joshua",
               "tags": [
@@ -1184,7 +1203,7 @@
             },
             {
               "id": "p3-4",
-              "text": "HowTo schema on /how-it-works/ and the sample-submission post",
+              "text": "HowTo schema on the /pricing/ How It Works section (was /how-it-works/) and the sample-submission post",
               "status": "todo",
               "owner": "Joshua"
             }
@@ -1361,6 +1380,10 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-28",
+      "text": "Plan: How It Works becomes the Pricing page at /pricing/ (nav-2, nav-10, nav-11); the Pricing dropdown items stay."
+    },
     {
       "date": "2026-12-28",
       "text": "Staging (new) link is now staging.goinggreentransport.com; the crawl reads basic auth from STAGING_AUTH."
