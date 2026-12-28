@@ -1257,6 +1257,10 @@
   "changelog": [
     {
       "date": "2026-12-28",
+      "text": "Audits tab: added an After the plan view for staging (new), with the linked plan tasks and their status. SEO/GEO/AEO use the plan targets; UI/UX scores are estimates (overall 8.5)."
+    },
+    {
+      "date": "2026-12-28",
       "text": "UI/UX audit added (production (current) 4, staging (new) 7.5). 12 fixes tracked in the plan: 9 new ux- tasks, 3 existing tasks tagged."
     },
     {
@@ -1352,6 +1356,15 @@
               "now": {
                 "s": "attention",
                 "t": "Unchanged on both sites. Flip at launch (plan p0-3)."
+              },
+              "future": {
+                "s": "good",
+                "t": "index, follow and robots.txt allowing all once launched; sitemap submitted and key pages sent for indexing.",
+                "tasks": [
+                  "p0-3",
+                  "p0-10",
+                  "p0-11"
+                ]
               }
             },
             {
@@ -1367,6 +1380,13 @@
               "now": {
                 "s": "attention",
                 "t": "Same on both. Check they come back at launch."
+              },
+              "future": {
+                "s": "good",
+                "t": "Self-referencing canonicals back on every page, spot-checked on launch day.",
+                "tasks": [
+                  "p0-9"
+                ]
               }
             },
             {
@@ -1382,6 +1402,13 @@
               "now": {
                 "s": "attention",
                 "t": "Guides still 89 to 106 chars on staging (new) and the \"Compliant B2B\" title is still cut (plan p1-8). Strict count of titles of 60+ chars: 30 on each site."
+              },
+              "future": {
+                "s": "good",
+                "t": "Guide titles under 60 characters.",
+                "tasks": [
+                  "p1-8"
+                ]
               }
             },
             {
@@ -1397,6 +1424,11 @@
               "now": {
                 "s": "good",
                 "t": "Every staging (new) page has one, none under 100 chars. Flat-rate on production (current) is still 77."
+              },
+              "future": {
+                "s": "good",
+                "t": "Already in place; nothing planned.",
+                "tasks": []
               }
             },
             {
@@ -1412,6 +1444,11 @@
               "now": {
                 "s": "good",
                 "t": "Exactly one H1 on all 64 staging (new) pages."
+              },
+              "future": {
+                "s": "good",
+                "t": "Already in place; nothing planned.",
+                "tasks": []
               }
             },
             {
@@ -1427,6 +1464,11 @@
               "now": {
                 "s": "good",
                 "t": "Staging (new) nav and footer link straight to the 5 service pages (hemp included); Get a Quote goes to /get-a-quote/. Production (current) unchanged."
+              },
+              "future": {
+                "s": "good",
+                "t": "Already in place; nothing planned.",
+                "tasks": []
               }
             },
             {
@@ -1442,6 +1484,14 @@
               "now": {
                 "s": "good",
                 "t": "All 6 confirmed as 301 to the right target (plan p0-5)."
+              },
+              "future": {
+                "s": "good",
+                "t": "Every old URL returns 200 or a single 301, checked with a crawl after launch.",
+                "tasks": [
+                  "p0-5",
+                  "p0-8"
+                ]
               }
             },
             {
@@ -1457,6 +1507,13 @@
               "now": {
                 "s": "attention",
                 "t": "Still 200 on staging (new), no 301 yet (plan p0-6)."
+              },
+              "future": {
+                "s": "good",
+                "t": "301 from /annabis-… to a corrected cannabis- slug.",
+                "tasks": [
+                  "p0-6"
+                ]
               }
             },
             {
@@ -1472,6 +1529,11 @@
               "now": {
                 "s": "good",
                 "t": "Every staging (new) page. Production (current) still missing on 32 of 59."
+              },
+              "future": {
+                "s": "good",
+                "t": "Already in place; nothing planned.",
+                "tasks": []
               }
             },
             {
@@ -1487,6 +1549,13 @@
               "now": {
                 "s": "good",
                 "t": "Fixed: 0 of 419 images in main content are missing alt."
+              },
+              "future": {
+                "s": "good",
+                "t": "Done: meaningful images have alt text, decorative ones alt=\"\".",
+                "tasks": [
+                  "p1-6"
+                ]
               }
             },
             {
@@ -1502,6 +1571,13 @@
               "now": {
                 "s": "attention",
                 "t": "Thank-you page is out of the staging (new) sitemap but still returns 200; noindex to confirm at launch (plan p0-7). /author/rim/ now redirects."
+              },
+              "future": {
+                "s": "good",
+                "t": "/quote-thank-you/ noindexed and out of the sitemap.",
+                "tasks": [
+                  "p0-7"
+                ]
               }
             }
           ]
@@ -1522,6 +1598,16 @@
               "now": {
                 "s": "critical",
                 "t": "Superior, WI still on Duluth; the \"Cash or compliant\" line is on 20 pages of each site (plan p1-9)."
+              },
+              "future": {
+                "s": "good",
+                "t": "250+ unique words per city (nearby operators and labs, route day, drive time, local FAQ), rewritten in two waves; Superior, WI and the cash line gone.",
+                "tasks": [
+                  "p1-9",
+                  "p2-1",
+                  "p2-2",
+                  "p2-3"
+                ]
               }
             },
             {
@@ -1537,6 +1623,19 @@
               "now": {
                 "s": "good",
                 "t": "Hemp service page on staging (new) (/hemp-transport-in-minnesota/, 730 words, Service + FAQPage schema); hemp on 12 staging (new) pages. Production (current) still has 1 mention."
+              },
+              "future": {
+                "s": "good",
+                "t": "Hemp service page plus a THC beverage landing page, a hemp edible guide, hemp FAQs with schema, and links from the related guide and post.",
+                "tasks": [
+                  "p1-1",
+                  "p1-2",
+                  "p1-3",
+                  "p1-4",
+                  "p2-7",
+                  "p2-8",
+                  "p2-9"
+                ]
               }
             },
             {
@@ -1552,6 +1651,15 @@
               "now": {
                 "s": "good",
                 "t": "18 posts on both sites. No new posts published yet."
+              },
+              "future": {
+                "s": "good",
+                "t": "The 18 posts and 3 guides plus new hemp content and a \"By the numbers\" block from real transport data.",
+                "tasks": [
+                  "p2-7",
+                  "p2-8",
+                  "p3-5"
+                ]
               }
             }
           ]
@@ -1572,6 +1680,14 @@
               "now": {
                 "s": "attention",
                 "t": "Organization on every staging (new) page. LinkedIn is in the footer but still not in sameAs (plan p1-10)."
+              },
+              "future": {
+                "s": "good",
+                "t": "Organization with LinkedIn added to sameAs; state record name corrected.",
+                "tasks": [
+                  "p1-10",
+                  "p1-12"
+                ]
               }
             },
             {
@@ -1587,6 +1703,13 @@
               "now": {
                 "s": "good",
                 "t": "Service on all 64 staging (new) pages, Hemp Transport included."
+              },
+              "future": {
+                "s": "good",
+                "t": "Done, Hemp Transport included.",
+                "tasks": [
+                  "p1-2"
+                ]
               }
             },
             {
@@ -1602,6 +1725,14 @@
               "now": {
                 "s": "good",
                 "t": "Unchanged: City + GeoCoordinates on 24 pages."
+              },
+              "future": {
+                "s": "good",
+                "t": "City + GeoCoordinates kept; Google Business Profile updated with the website link and hemp; directory listings with consistent NAP.",
+                "tasks": [
+                  "p0-12",
+                  "p3-7"
+                ]
               }
             },
             {
@@ -1617,6 +1748,13 @@
               "now": {
                 "s": "attention",
                 "t": "Same. Search-replace on deploy (plan p0-4)."
+              },
+              "future": {
+                "s": "good",
+                "t": "JSON-LD uses goinggreentransport.com after the deploy search-replace.",
+                "tasks": [
+                  "p0-4"
+                ]
               }
             }
           ]
@@ -1637,6 +1775,15 @@
               "now": {
                 "s": "attention",
                 "t": "Person \"Rim\" still in the schema of 19 pages on both sites (plan p2-5)."
+              },
+              "future": {
+                "s": "good",
+                "t": "Posts and guides by named authors with profiles and Person schema (jobTitle, worksFor, sameAs).",
+                "tasks": [
+                  "p2-4",
+                  "p2-5",
+                  "p2-6"
+                ]
               }
             },
             {
@@ -1652,6 +1799,13 @@
               "now": {
                 "s": null,
                 "t": ""
+              },
+              "future": {
+                "s": "good",
+                "t": "Kept, and the founders become the named authors.",
+                "tasks": [
+                  "p2-4"
+                ]
               }
             },
             {
@@ -1667,6 +1821,13 @@
               "now": {
                 "s": null,
                 "t": ""
+              },
+              "future": {
+                "s": "good",
+                "t": "Google reviews kept and grown by asking every active customer for one.",
+                "tasks": [
+                  "p3-6"
+                ]
               }
             },
             {
@@ -1682,6 +1843,14 @@
               "now": {
                 "s": null,
                 "t": "Not checked by the crawl."
+              },
+              "future": {
+                "s": "good",
+                "t": "License number in the footer and on About, backed by OCM's written confirmation of the license scope.",
+                "tasks": [
+                  "p1-11",
+                  "p1-5"
+                ]
               }
             },
             {
@@ -1697,6 +1866,11 @@
               "now": {
                 "s": null,
                 "t": ""
+              },
+              "future": {
+                "s": null,
+                "t": "No plan task. The UI/UX audit found the staging (new) H1 visible at load.",
+                "tasks": []
               }
             }
           ]
@@ -1717,6 +1891,15 @@
               "now": {
                 "s": null,
                 "t": ""
+              },
+              "future": {
+                "s": "good",
+                "t": "40 to 60 word answer under each post and guide H1, 2 to 3 question H2s per post, and a \"who can transport what\" table.",
+                "tasks": [
+                  "p3-1",
+                  "p3-2",
+                  "p3-3"
+                ]
               }
             },
             {
@@ -1732,6 +1915,13 @@
               "now": {
                 "s": "good",
                 "t": "FAQPage on 5 staging (new) pages (hemp page included), 2 on production (current)."
+              },
+              "future": {
+                "s": "good",
+                "t": "Hemp FAQ answers rewritten and 3 to 4 hemp questions added with FAQPage schema.",
+                "tasks": [
+                  "p1-4"
+                ]
               }
             },
             {
@@ -1747,6 +1937,13 @@
               "now": {
                 "s": "missing",
                 "t": "Not used on either site."
+              },
+              "future": {
+                "s": "good",
+                "t": "HowTo schema on /how-it-works/ and the sample-submission post.",
+                "tasks": [
+                  "p3-4"
+                ]
               }
             }
           ]
@@ -1763,56 +1960,98 @@
       "summary": "Staging (new) scores about 7.5 out of 10 and production (current) about 4. The production (current) homepage is blank at load because the H1 starts at opacity 0 and waits on a scroll animation. Staging (new) shows the offer, proof and a 3-step quote form above the fold.",
       "overall": {
         "live": 4,
-        "staging": 7.5
+        "staging": 7.5,
+        "future": 8.5
       },
       "scores": [
         {
           "area": "First impression",
           "live": 2,
           "staging": 8,
-          "note": "Production (current) hero is blank until scroll. Staging (new) hero states the offer, proof and quote form."
+          "note": "Production (current) hero is blank until scroll. Staging (new) hero states the offer, proof and quote form.",
+          "future": 8.5,
+          "tasks": [
+            "ux-8"
+          ]
         },
         {
           "area": "Navigation",
           "live": 6,
           "staging": 6,
-          "note": "Production (current) has 4 clear items. Staging (new) has 8 items plus a button and is tight at 1280px."
+          "note": "Production (current) has 4 clear items. Staging (new) has 8 items plus a button and is tight at 1280px.",
+          "future": 7.5,
+          "tasks": [
+            "ux-5"
+          ]
         },
         {
           "area": "Conversion path",
           "live": 5,
           "staging": 8,
-          "note": "Production (current) form is built for existing portal customers. Staging (new) form is 3 short steps."
+          "note": "Production (current) form is built for existing portal customers. Staging (new) form is 3 short steps.",
+          "future": 9,
+          "tasks": [
+            "ux-1",
+            "ux-9",
+            "ux-12"
+          ]
         },
         {
           "area": "Content and readability",
           "live": 5,
           "staging": 8,
-          "note": "Production (current) city and post pages are plain WordPress. Staging (new) posts have a hero, read time and a table of contents."
+          "note": "Production (current) city and post pages are plain WordPress. Staging (new) posts have a hero, read time and a table of contents.",
+          "future": 8.5,
+          "tasks": [
+            "ux-7",
+            "p2-5",
+            "p3-1",
+            "p3-2"
+          ]
         },
         {
           "area": "Mobile",
           "live": 3,
           "staging": 7,
-          "note": "Production (current) mobile homepage is blank on load. Staging (new) homepage form pushes services far down."
+          "note": "Production (current) mobile homepage is blank on load. Staging (new) homepage form pushes services far down.",
+          "future": 8.5,
+          "tasks": [
+            "ux-4",
+            "ux-6",
+            "ux-12"
+          ]
         },
         {
           "area": "Accessibility",
           "live": 3,
           "staging": 6,
-          "note": "Production (current): H1 at opacity 0, 4 of 4 fields unlabeled. Staging (new): 5 of 26 fields unlabeled."
+          "note": "Production (current): H1 at opacity 0, 4 of 4 fields unlabeled. Staging (new): 5 of 26 fields unlabeled.",
+          "future": 8,
+          "tasks": [
+            "ux-1",
+            "ux-4",
+            "ux-7"
+          ]
         },
         {
           "area": "Trust signals",
           "live": 4,
           "staging": 8,
-          "note": "Staging (new) shows reviews, testimonial, ownership badges. No OCM license number yet."
+          "note": "Staging (new) shows reviews, testimonial, ownership badges. No OCM license number yet.",
+          "future": 9,
+          "tasks": [
+            "p1-11",
+            "p2-4",
+            "p3-6"
+          ]
         },
         {
           "area": "Visual consistency",
           "live": 4,
           "staging": 9,
-          "note": "Staging (new) follows the GGT design system across page types."
+          "note": "Staging (new) follows the GGT design system across page types.",
+          "future": 9,
+          "tasks": []
         }
       ],
       "pages": [
@@ -1820,43 +2059,65 @@
           "page": "Homepage",
           "live": "Hero blank at load; text appears after scrolling about 900px. Long, portal-oriented quote form.",
           "staging": "Clear H1, badges, reviews, testimonial, 3-step quote form, five service cards.",
-          "fix": "On mobile, show services before the form."
+          "fix": "On mobile, show services before the form.",
+          "tasks": [
+            "ux-1",
+            "ux-4",
+            "ux-6"
+          ]
         },
         {
           "page": "Service page (Lab Sample)",
           "live": "Outlined display H1, faint art, two CTAs. Dated.",
           "staging": "Forest hero, lime highlight word, audience pills, Schedule a Run.",
-          "fix": "Drop or label the round arrow button beside the CTA."
+          "fix": "Drop or label the round arrow button beside the CTA.",
+          "tasks": [
+            "ux-8"
+          ]
         },
         {
           "page": "Hemp (new)",
           "live": "Not on the site.",
           "staging": "Same service template with Request a Hemp Run.",
-          "fix": "Confirm the CTA lands on the quote form with hemp pre-selected."
+          "fix": "Confirm the CTA lands on the quote form with hemp pre-selected.",
+          "tasks": []
         },
         {
           "page": "City page (Duluth)",
           "live": "Plain H1, stock photo, text-only quote link.",
           "staging": "Lime hero card with route badge, price badge, photo carousel.",
-          "fix": "Remove \"Superior, WI\" and \"Cash or compliant\". Enlarge carousel dots."
+          "fix": "Remove \"Superior, WI\" and \"Cash or compliant\". Enlarge carousel dots.",
+          "tasks": [
+            "p1-9",
+            "p2-1"
+          ]
         },
         {
           "page": "Blog post",
           "live": "Default WordPress text page.",
           "staging": "Forest hero, category, date, read time, byline, table of contents.",
-          "fix": "Byline says \"Going Green Transport\" but schema says \"Rim\". Pick one."
+          "fix": "Byline says \"Going Green Transport\" but schema says \"Rim\". Pick one.",
+          "tasks": [
+            "p2-5"
+          ]
         },
         {
           "page": "Quote page",
           "live": "/contact-us/ is mostly empty while the form loads.",
           "staging": "/get-a-quote/ with trust pills and the 3-step form.",
-          "fix": "Add a reply-time line above Continue."
+          "fix": "Add a reply-time line above Continue.",
+          "tasks": [
+            "ux-9"
+          ]
         },
         {
           "page": "404",
           "live": "Not reviewed.",
           "staging": "\"This page took a wrong turn.\"",
-          "fix": "Add links to Services, Locations, Get a Quote."
+          "fix": "Add links to Services, Locations, Get a Quote.",
+          "tasks": [
+            "ux-11"
+          ]
         }
       ],
       "accessibility": {
@@ -1875,7 +2136,11 @@
               "Yes",
               "Yes",
               "Yes"
-            ]
+            ],
+            "future": {
+              "value": "Yes",
+              "tasks": []
+            }
           },
           {
             "check": "Form fields without a label",
@@ -1884,7 +2149,13 @@
               "5 of 26",
               "4 of 4",
               "0 of 16"
-            ]
+            ],
+            "future": {
+              "value": "0 of 26",
+              "tasks": [
+                "ux-1"
+              ]
+            }
           },
           {
             "check": "Tap targets under 24px",
@@ -1893,7 +2164,13 @@
               "11 of 85",
               "22 of 32",
               "6 of 57"
-            ]
+            ],
+            "future": {
+              "value": "0 of 85",
+              "tasks": [
+                "ux-4"
+              ]
+            }
           },
           {
             "check": "One H1, headings in order",
@@ -1902,7 +2179,11 @@
               "Yes",
               "Yes",
               "Yes"
-            ]
+            ],
+            "future": {
+              "value": "Yes",
+              "tasks": []
+            }
           },
           {
             "check": "Skip link",
@@ -1911,7 +2192,11 @@
               "Yes",
               "Yes",
               "Yes"
-            ]
+            ],
+            "future": {
+              "value": "Yes",
+              "tasks": []
+            }
           },
           {
             "check": "Horizontal overflow",
@@ -1920,10 +2205,15 @@
               "No",
               "No",
               "No"
-            ]
+            ],
+            "future": {
+              "value": "No",
+              "tasks": []
+            }
           }
         ],
-        "notCovered": "Screen reader, keyboard-only use, real devices, customer testing."
+        "notCovered": "Screen reader, keyboard-only use, real devices, customer testing.",
+        "futureColumn": "Staging (new) home after the plan"
       },
       "fixes": [
         {
