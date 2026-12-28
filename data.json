@@ -87,22 +87,22 @@
     },
     {
       "signal": "Open Graph image",
-      "live": "Missing on posts, guides, service pages",
+      "live": "Missing on 32 of 59 (Post, Service, Guide + 7 more)",
       "staging": "On every page",
       "status": "good",
       "note": null
     },
     {
       "signal": "Image alt attributes",
-      "live": "Few images, none missing",
+      "live": "None missing",
       "staging": "None missing",
       "status": "good",
       "note": null
     },
     {
       "signal": "Long titles (60+ chars)",
-      "live": "7",
-      "staging": "6 (3 guides still 89-106)",
+      "live": "30 (longest 113)",
+      "staging": "30 (longest 106)",
       "status": "warn",
       "note": null
     },
@@ -160,40 +160,40 @@
     {
       "from": "/contact-us/",
       "to": "/get-a-quote/",
-      "confirmed301": false
+      "confirmed301": true
     },
     {
       "from": "/cannabis-transport-locations-mn/",
       "to": "/locations/",
-      "confirmed301": false
+      "confirmed301": true
     },
     {
       "from": "/contact/",
       "to": "/get-a-quote/",
-      "confirmed301": false
+      "confirmed301": true
     },
     {
       "from": "/author/rim/",
       "to": "/",
-      "confirmed301": false
+      "confirmed301": true
     },
     {
       "from": "/services/cultivation-production-in-minnesota",
       "to": "/cultivation-production-in-minnesota/",
-      "confirmed301": false
+      "confirmed301": true
     },
     {
       "from": "/services/Dispensary-Transportation-in-minnesota",
       "to": "/dispensary-transportation-in-minnesota/",
-      "confirmed301": false
+      "confirmed301": true
     }
   ],
   "pages": [
     {
       "path": "/",
       "type": "Homepage",
-      "live": 1133,
-      "staging": 2239,
+      "live": 1038,
+      "staging": 2341,
       "note": "Staging: Five Services, Google reviews, hero quote form. Live text is mostly hidden by scroll animation (52 words visible at load)."
     },
     {
@@ -242,28 +242,28 @@
       "path": "/flat-rate-transport/",
       "type": "Pricing",
       "live": 105,
-      "staging": 1076,
+      "staging": 1168,
       "note": "Live has no H1. Staging fixed."
     },
     {
       "path": "/on-demand-transport/",
       "type": "Pricing",
       "live": null,
-      "staging": 918,
+      "staging": 1020,
       "note": "New on staging."
     },
     {
       "path": "/how-it-works/",
       "type": "Process",
       "live": null,
-      "staging": 1201,
+      "staging": 1303,
       "note": "New on staging."
     },
     {
       "path": "/how-it-works/regional-routes/",
       "type": "Process",
       "live": null,
-      "staging": 1252,
+      "staging": 1344,
       "note": "New on staging."
     },
     {
@@ -318,7 +318,7 @@
     {
       "path": "/cannabis-transport-resources/",
       "type": "Blog index",
-      "live": 84,
+      "live": 903,
       "staging": 1305,
       "note": "H1 fixed on staging."
     },
@@ -493,92 +493,92 @@
     {
       "path": "/cannabis-transport-in-albert-lea-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 680,
+      "staging": 622,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-austin-mn/",
       "type": "City",
       "live": 676,
-      "staging": 618,
+      "staging": 617,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-bemidji-mn/",
       "type": "City",
-      "live": 676,
+      "live": 677,
       "staging": 618,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-brainerd-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 675,
+      "staging": 616,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-duluth-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 675,
+      "staging": 616,
       "note": "Still lists Superior, WI and the \"cash\" line."
     },
     {
       "path": "/cannabis-transport-in-east-grand-forks-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 687,
+      "staging": 630,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-faribault-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 674,
+      "staging": 615,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-fergus-falls-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 682,
+      "staging": 625,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-grand-rapids-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 681,
+      "staging": 623,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-hibbing-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 675,
+      "staging": 616,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-hutchinson-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 675,
+      "staging": 616,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-mankato-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 678,
+      "staging": 619,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-marshall-mn/",
       "type": "City",
       "live": 676,
-      "staging": 618,
+      "staging": 617,
       "note": null
     },
     {
@@ -591,22 +591,22 @@
     {
       "path": "/cannabis-transport-in-moorhead-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 675,
+      "staging": 616,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-new-ulm-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 682,
+      "staging": 624,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-owatonna-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 675,
+      "staging": 616,
       "note": null
     },
     {
@@ -619,15 +619,15 @@
     {
       "path": "/cannabis-transport-in-rochester-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 675,
+      "staging": 616,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-st-cloud-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 684,
+      "staging": 627,
       "note": null
     },
     {
@@ -648,14 +648,14 @@
       "path": "/cannabis-transport-in-winona-mn/",
       "type": "City",
       "live": 676,
-      "staging": 618,
+      "staging": 617,
       "note": null
     },
     {
       "path": "/cannabis-transport-in-worthington-mn/",
       "type": "City",
-      "live": 676,
-      "staging": 618,
+      "live": 674,
+      "staging": 615,
       "note": null
     }
   ],
