@@ -84,7 +84,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .s-a-missing{background:var(--paper);color:#7a2a17;border:1px dashed #c2553d;padding:2px 8px}
 .xscroll{overflow-x:auto}
 .audit td{width:28%}.audit td:first-child{width:16%}
-.dims td{width:42%}.dims td:first-child{width:16%}
+.dims td{width:33%}.dims td:first-child{width:12%}.dims td:last-child{width:22%}
 .audit table{min-width:860px}
 .audit .f{display:block;margin-top:5px;color:#36473d}
 .audit .now{background:#f4f8ea}
@@ -103,6 +103,17 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .uix .tot td{font-weight:600;background:#f4efe2}
 .fixes a{color:var(--forest);font-weight:500}
 .fixes .mono{white-space:nowrap}
+a.chip{text-decoration:none;margin:4px 4px 0 0;cursor:pointer;text-transform:none;letter-spacing:.02em}
+a.chip:hover{outline:1px solid var(--forest)}
+.chips{display:block;margin-top:6px}
+.prog-note{display:block;margin-top:4px;font:10.5px 'DM Mono',monospace;letter-spacing:.06em;color:var(--olive)}
+.prog-note.ok{color:#2f6b1f;font-weight:500}
+.audit .fut{background:#eef3fb}
+.audit.five table{min-width:1120px}
+.audit.five td{width:21%}.audit.five td:first-child{width:14%}
+.g3s{grid-template-columns:repeat(3,1fr)}
+@media(max-width:980px){.g3s{grid-template-columns:1fr}}
+.est{font:10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55);letter-spacing:.06em}
 </style>
 </head>
@@ -143,6 +154,10 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const badge=s=>`<span class="badge s-${s}">${LABEL[s]||s}</span>`;
 const fmtDate=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 const pct=(a,b)=>b?Math.round(a/b*100):0;
+let TASKS={};
+const chips=ids=>(ids||[]).length?`<span class="chips">${ids.map(id=>{const t=TASKS[id];return `<a class="badge chip s-${t?t.status:"todo"}" href="#task-${esc(id)}" title="${esc(t?t.text+" ("+(LABEL[t.status]||t.status)+")":"Not in the plan")}">${esc(id)}</a>`;}).join("")}</span>`:"";
+const progress=ids=>{if(!(ids||[]).length) return "";const n=ids.filter(id=>TASKS[id]?.status==="done").length;
+  return n===ids.length?`<span class="prog-note ok">Reached: all ${ids.length} linked task${ids.length>1?"s":""} done</span>`:`<span class="prog-note">${n} of ${ids.length} linked task${ids.length>1?"s":""} done</span>`;};
 
 function tasksOf(data){return data.plan.flatMap(p=>p.groups.flatMap(g=>g.tasks));}
 function counts(list){const c={done:0,doing:0,todo:0,blocked:0};list.forEach(t=>c[t.status]=(c[t.status]||0)+1);return c;}
@@ -186,51 +201,58 @@ function renderAudits(d){
   const list=Array.isArray(d.audits)?d.audits:d.audits?[d.audits]:[];
   const seo=list.find(a=>a.kind==="seo"||!a.kind), ux=list.find(a=>a.kind==="uiux");
   if(!seo&&!ux) return "<p>No audits in data.json.</p>";
-  return (seo?renderSeoAudit(seo):"")+(ux?renderUxAudit(ux,d):"");
+  TASKS=Object.fromEntries(tasksOf(d).map(t=>[t.id,t]));
+  return (seo?renderSeoAudit(seo,d):"")+(ux?renderUxAudit(ux,d):"");
 }
-function renderSeoAudit(a){
+function renderSeoAudit(a,d){
   const S=a.sites, dims=Object.keys(S.live.scores), sum=o=>Object.values(o).reduce((x,y)=>x+y,0);
   const cell=(c,cls="")=>`<td class="${cls}">${c&&c.s?badge("a-"+c.s):""}<span class="f${c&&c.t?"":" none"}">${c&&c.t?esc(c.t):""}</span></td>`;
   const site=k=>`<div class="card"><div class="card-h"><span>${esc(S[k].label)} · ${esc(S[k].host)}</span><span>${S[k].pages} URLs</span></div><div class="card-b">
     <div class="score"><div><div class="total">${sum(S[k].scores)}<small>/30</small></div><div class="l">Combined</div></div>${dims.map(x=>`<div><div class="n">${S[k].scores[x]}</div><div class="l">${x}</div></div>`).join("")}</div>
     <p class="note" style="margin:14px 0 0">${esc(S[k].summary)}</p></div></div>`;
   const open=r=>r.now&&r.now.s&&r.now.s!=="good";
-  return `<h2>Audits: production (current) vs staging (new)</h2><p class="sub">The ${fmtDate(a.date)} ${esc(a.source)}, run on both sites. The last column is what the ${fmtDate(a.nowDate)} crawl and spot checks show now on staging (new), the site that launches, with production (current) where it differs.</p>
+  const left=r=>!!(r.future&&r.future.tasks.some(id=>TASKS[id]?.status!=="done"));
+  const fcell=f=>`<td class="fut">${f&&f.s?badge("a-"+f.s):""}<span class="f">${f?esc(f.t):""}</span>${f?chips(f.tasks)+progress(f.tasks):""}</td>`;
+  const tgt=Object.fromEntries((d.scores||[]).filter(x=>x.target!=null).map(x=>[x.dim,x.target]));
+  const planCard=`<div class="card"><div class="card-h"><span>Staging (new) after the plan</span><span></span></div><div class="card-b">
+    <div class="score"><div><div class="total">${dims.reduce((n,x)=>n+(tgt[x]??0),0)}<small>/30</small></div><div class="l">Combined</div></div>${dims.map(x=>`<div><div class="n">${tgt[x]??""}</div><div class="l">${x}</div></div>`).join("")}</div>
+    <p class="note" style="margin:14px 0 0">Targets from the 90-day plan. The last column of each table below shows what gets staging (new) there and how far each piece has come.</p></div></div>`;
+  return `<h2>Audits: production (current) vs staging (new)</h2><p class="sub">The ${fmtDate(a.date)} ${esc(a.source)}, run on both sites. Now is what the ${fmtDate(a.nowDate)} crawl and spot checks show on staging (new), the site that launches, with production (current) where it differs. After the plan is where staging (new) should end up once the linked plan tasks are done; click a task to open it in the Plan.</p>
   <p class="dl">${a.reports.map(r=>`<a href="${esc(r.file)}" download>${esc(r.label)} (.docx)</a>`).join("")}</p>
-  <div class="grid g2" style="margin-bottom:16px">${site("live")}${site("staging")}</div>
-  <div class="card audit dims" style="margin-bottom:24px"><div class="xscroll"><table><thead><tr><th>Dimension</th><th>Production (current)</th><th>Staging (new)</th></tr></thead><tbody>
-  ${a.dimensions.map(x=>`<tr><td><strong>${x.dim}</strong></td><td><strong>${S.live.scores[x.dim]}/10</strong><span class="f">${esc(x.live)}</span></td><td><strong>${S.staging.scores[x.dim]}/10</strong><span class="f">${esc(x.staging)}</span></td></tr>`).join("")}</tbody></table></div></div>
-  <div class="controls"><select id="af" aria-label="Show signals"><option value="">All ${a.sections.reduce((n,s)=>n+s.rows.length,0)} signals</option><option value="open">Still open now</option><option value="fixed">Fixed since the audit</option></select></div>
+  <div class="grid g3s" style="margin-bottom:16px">${site("live")}${site("staging")}${planCard}</div>
+  <div class="card audit dims" style="margin-bottom:24px"><div class="xscroll"><table><thead><tr><th>Dimension</th><th>Production (current)</th><th>Staging (new)</th><th>After the plan</th></tr></thead><tbody>
+  ${a.dimensions.map(x=>`<tr><td><strong>${x.dim}</strong></td><td><strong>${S.live.scores[x.dim]}/10</strong><span class="f">${esc(x.live)}</span></td><td><strong>${S.staging.scores[x.dim]}/10</strong><span class="f">${esc(x.staging)}</span></td><td class="fut"><strong>${tgt[x.dim]??""}/10</strong><span class="f">Plan target for the 90 days.</span></td></tr>`).join("")}</tbody></table></div></div>
+  <div class="controls"><select id="af" aria-label="Show signals"><option value="">All ${a.sections.reduce((n,s)=>n+s.rows.length,0)} signals</option><option value="open">Still open now</option><option value="fixed">Fixed since the audit</option><option value="left">Plan work left</option></select></div>
   <div class="legend">${["a-good","a-attention","a-critical","a-missing"].map(badge).join("")}</div>
-  <div id="arows">${a.sections.map((sec,i)=>`<div class="card audit" data-sec="${i}" style="margin-bottom:18px"><div class="card-h"><span>${esc(sec.title)}</span><span></span></div><div class="xscroll"><table>
-    <thead><tr><th>Signal</th><th>Production (current) · ${fmtDate(a.date)}</th><th>Staging (new) · ${fmtDate(a.date)}</th><th>Now · ${fmtDate(a.nowDate)}</th></tr></thead><tbody>
-    ${sec.rows.map(r=>`<tr data-open="${open(r)}" data-fixed="${!!(r.now&&r.now.s==="good"&&r.staging&&r.staging.s&&r.staging.s!=="good")}"><td><strong>${esc(r.signal)}</strong></td>${cell(r.live)}${cell(r.staging)}${cell(r.now,"now")}</tr>`).join("")}
+  <div id="arows">${a.sections.map((sec,i)=>`<div class="card audit five" data-sec="${i}" style="margin-bottom:18px"><div class="card-h"><span>${esc(sec.title)}</span><span></span></div><div class="xscroll"><table>
+    <thead><tr><th>Signal</th><th>Production (current) · ${fmtDate(a.date)}</th><th>Staging (new) · ${fmtDate(a.date)}</th><th>Now · ${fmtDate(a.nowDate)}</th><th>After the plan</th></tr></thead><tbody>
+    ${sec.rows.map(r=>`<tr data-open="${open(r)}" data-left="${left(r)}" data-fixed="${!!(r.now&&r.now.s==="good"&&r.staging&&r.staging.s&&r.staging.s!=="good")}"><td><strong>${esc(r.signal)}</strong></td>${cell(r.live)}${cell(r.staging)}${cell(r.now,"now")}${fcell(r.future)}</tr>`).join("")}
     </tbody></table></div></div>`).join("")}</div>`;
 }
 function renderUxAudit(a,d){
   const P="Production (current)", S="Staging (new)";
-  const tasks=Object.fromEntries(tasksOf(d).map(t=>[t.id,t]));
+  const tasks=TASKS;
   const cmp=(l,s)=>s>l?["u-better","Better"]:s<l?["u-worse","Worse"]:["u-same","Same"];
   const chg=(l,s)=>{const [k,t]=cmp(l,s);return `<span class="badge s-${k}">${t}</span>`;};
   const fixes=a.fixes.map(f=>{const t=tasks[f.task];
     return `<tr><td class="mono">${esc(f.id)}</td><td>${esc(f.when)}</td><td>${t?`<a href="#task-${esc(t.id)}">${esc(t.text)}</a>${t.id!==f.id?`<div class="note">Tracked as ${esc(t.id)} from the SEO audit</div>`:""}`:`<span class="note">Task ${esc(f.task)} not found in the plan</span>`}</td><td>${t?badge(t.status):""}</td></tr>`;}).join("");
   const done=a.fixes.filter(f=>tasks[f.task]?.status==="done").length;
-  return `<div class="audit-block" id="uiux-audit"><h2>${esc(a.title)}</h2><p class="sub">${fmtDate(a.date)} · ${esc(a.method)}${a.doc?` <a href="${esc(a.doc)}" style="color:var(--gold)">Source doc</a> (private).`:""}</p>
+  return `<div class="audit-block" id="uiux-audit"><h2>${esc(a.title)}</h2><p class="sub">${fmtDate(a.date)} · ${esc(a.method)}${a.doc?` <a href="${esc(a.doc)}" style="color:var(--gold)">Source doc</a> (private).`:""} After the plan scores are estimates of where each area lands once its linked tasks are done; the overall is their average, the same way the audit's overall works.</p>
   <div class="card" style="margin-bottom:16px"><div class="card-h"><span>UI/UX audit · ${fmtDate(a.date)}</span><span>out of 10</span></div><div class="card-b">
-    <div class="score" style="max-width:420px"><div><div class="total">${a.overall.live}<small>/10</small></div><div class="l">${P}</div></div><div><div class="total">${a.overall.staging}<small>/10</small></div><div class="l">${S}</div></div></div>
+    <div class="score" style="max-width:640px"><div><div class="total">${a.overall.live}<small>/10</small></div><div class="l">${P}</div></div><div><div class="total">${a.overall.staging}<small>/10</small></div><div class="l">${S}</div></div>${a.overall.future!=null?`<div><div class="total" style="color:var(--olive)">${a.overall.future}<small>/10</small></div><div class="l">After the plan <span class="est">estimate</span></div></div>`:""}</div>
     <p class="note" style="margin:14px 0 0;max-width:860px">${esc(a.summary)}</p></div></div>
   <div class="card audit uix" style="margin-bottom:24px"><div class="card-h"><span>Scorecard</span><span>${a.scores.filter(x=>x.staging>x.live).length} of ${a.scores.length} areas better on ${S.toLowerCase()}</span></div><div class="xscroll"><table>
-    <thead><tr><th>Area</th><th class="num">${P}</th><th class="num">${S}</th><th>Change</th><th>Note</th></tr></thead><tbody>
-    ${a.scores.map(x=>`<tr><td><strong>${esc(x.area)}</strong></td><td class="num">${x.live}</td><td class="num">${x.staging}</td><td>${chg(x.live,x.staging)}</td><td class="note">${esc(x.note)}</td></tr>`).join("")}
-    <tr class="tot"><td>Overall</td><td class="num">${a.overall.live}</td><td class="num">${a.overall.staging}</td><td>${chg(a.overall.live,a.overall.staging)}</td><td></td></tr>
+    <thead><tr><th>Area</th><th class="num">${P}</th><th class="num">${S}</th><th>Change</th><th>Note</th><th class="num">After the plan</th><th>Plan tasks</th></tr></thead><tbody>
+    ${a.scores.map(x=>`<tr><td><strong>${esc(x.area)}</strong></td><td class="num">${x.live}</td><td class="num">${x.staging}</td><td>${chg(x.live,x.staging)}</td><td class="note">${esc(x.note)}</td><td class="num fut">${x.future??""}</td><td class="fut">${(x.tasks||[]).length?chips(x.tasks)+progress(x.tasks):`<span class="note">No change planned</span>`}</td></tr>`).join("")}
+    <tr class="tot"><td>Overall</td><td class="num">${a.overall.live}</td><td class="num">${a.overall.staging}</td><td>${chg(a.overall.live,a.overall.staging)}</td><td></td><td class="num fut">${a.overall.future??""}</td><td class="fut"><span class="note">Average of the areas</span></td></tr>
     </tbody></table></div></div>
   <div class="card audit uix" style="margin-bottom:24px"><div class="card-h"><span>Page by page</span><span>${a.pages.length} page types</span></div><div class="xscroll"><table>
-    <thead><tr><th>Page</th><th>${P}</th><th>${S}</th><th>Fix on ${S.toLowerCase()}</th></tr></thead><tbody>
-    ${a.pages.map(x=>`<tr><td><strong>${esc(x.page)}</strong></td><td>${esc(x.live)}</td><td>${esc(x.staging)}</td><td>${esc(x.fix)}</td></tr>`).join("")}
+    <thead><tr><th>Page</th><th>${P}</th><th>${S}</th><th>Fix on ${S.toLowerCase()}, in the plan</th></tr></thead><tbody>
+    ${a.pages.map(x=>`<tr><td><strong>${esc(x.page)}</strong></td><td>${esc(x.live)}</td><td>${esc(x.staging)}</td><td class="fut">${esc(x.fix)}${x.tasks&&x.tasks.length?chips(x.tasks)+progress(x.tasks):x.tasks?`<span class="prog-note">No plan task yet</span>`:""}</td></tr>`).join("")}
     </tbody></table></div></div>
   <div class="card audit uix" style="margin-bottom:24px"><div class="card-h"><span>Accessibility checks</span><span>${esc(a.accessibility.viewport)}</span></div><div class="xscroll"><table>
-    <thead><tr><th>Check</th>${a.accessibility.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
-    ${a.accessibility.rows.map(r=>`<tr><td><strong>${esc(r.check)}</strong></td>${r.values.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}
+    <thead><tr><th>Check</th>${a.accessibility.columns.map(c=>`<th>${esc(c)}</th>`).join("")}${a.accessibility.futureColumn?`<th>${esc(a.accessibility.futureColumn)}</th>`:""}</tr></thead><tbody>
+    ${a.accessibility.rows.map(r=>`<tr><td><strong>${esc(r.check)}</strong></td>${r.values.map(v=>`<td>${esc(v)}</td>`).join("")}${a.accessibility.futureColumn?`<td class="fut">${esc(r.future?.value??"")}${chips(r.future?.tasks)}</td>`:""}</tr>`).join("")}
     </tbody></table></div><div class="card-b note" style="padding-top:10px">Not covered: ${esc(a.accessibility.notCovered)}</div></div>
   <div class="card audit uix fixes"><div class="card-h"><span>Fixes, tracked in the plan</span><span>${done} of ${a.fixes.length} done</span></div><div class="xscroll"><table>
     <thead><tr><th>Fix</th><th>When</th><th>Plan task</th><th>Status</th></tr></thead><tbody>${fixes}</tbody></table></div></div>
