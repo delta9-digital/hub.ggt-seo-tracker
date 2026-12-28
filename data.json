@@ -2,7 +2,7 @@
   "meta": {
     "site": "goinggreentransport.com",
     "live": "https://goinggreentransport.com",
-    "staging": "https://goinggreentstg.wpenginepowered.com",
+    "staging": "https://staging.goinggreentransport.com",
     "lastCrawl": "2026-12-28",
     "lastUpdated": "2026-12-28",
     "planDoc": "https://claude.ai/artifact/TMSkyrsbFwS15bhvQy7PyS",
@@ -44,9 +44,9 @@
     {
       "signal": "Indexing",
       "live": "index, follow; robots.txt allows all",
-      "staging": "noindex, nofollow; robots.txt Disallow: /",
+      "staging": "noindex, nofollow; robots.txt allows all",
       "status": "launch",
-      "note": "Correct for staging (new). Must flip at launch."
+      "note": "Correct for staging (new): basic auth, a noindex meta tag and an X-Robots-Tag header keep it out. Must flip at launch."
     },
     {
       "signal": "Canonical tags",
@@ -58,9 +58,9 @@
     {
       "signal": "Domain in schema",
       "live": "goinggreentransport.com",
-      "staging": "goinggreentstg.wpenginepowered.com",
+      "staging": "staging.goinggreentransport.com",
       "status": "launch",
-      "note": "Search-replace on deploy."
+      "note": "Search-replace to goinggreentransport.com on deploy."
     },
     {
       "signal": "Hemp coverage",
@@ -698,7 +698,7 @@
               "text": "Domain search-replace: schema, logo and canonicals use goinggreentransport.com",
               "status": "todo",
               "owner": "Joshua",
-              "note": "Staging (new) JSON-LD still references wpenginepowered.com (expected until deploy)."
+              "note": "Staging (new) JSON-LD uses staging.goinggreentransport.com (expected until deploy)."
             },
             {
               "id": "p0-5",
@@ -942,6 +942,112 @@
               "status": "todo",
               "tags": [
                 "UI/UX audit"
+              ]
+            },
+            {
+              "id": "ux-13",
+              "text": "Hemp page CTA lands on the quote form with hemp pre-selected",
+              "status": "todo",
+              "tags": [
+                "UI/UX audit"
+              ]
+            },
+            {
+              "id": "ux-14",
+              "text": "Enlarge city-page carousel dots to a 24px hit area",
+              "status": "todo",
+              "tags": [
+                "UI/UX audit"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Navigation rebuild",
+          "tasks": [
+            {
+              "id": "nav-1",
+              "text": "Trim the bar to Services, Locations, Pricing, Resources and About, with Customer Portal as a utility link",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan",
+                "UI/UX audit"
+              ],
+              "note": "Closes ux-5. Plan: docs/plans/03-ggt-nav-seo-uiux.md in the site repo. Ship before the DNS switch if testing allows."
+            },
+            {
+              "id": "nav-2",
+              "text": "Move How It Works and Regional Routes into the Pricing dropdown",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan"
+              ]
+            },
+            {
+              "id": "nav-3",
+              "text": "Rename nav anchors to match page keywords: Lab Sample Transport, Flat-Rate Transport, On-Demand Transport",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan"
+              ]
+            },
+            {
+              "id": "nav-4",
+              "text": "Fix the dropdown icons: square 48px SVGs with margin, centered in a 40px circle, no clipping (check Safari and iPhone)",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan"
+              ]
+            },
+            {
+              "id": "nav-5",
+              "text": "Locations mega dropdown: 24 cities in 5 region columns, collapsed regions in the mobile menu",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan"
+              ]
+            },
+            {
+              "id": "nav-6",
+              "text": "Nav tap targets: 44px rows and toggles in the mobile menu, at least 24px on desktop",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan",
+                "UI/UX audit"
+              ]
+            },
+            {
+              "id": "nav-7",
+              "text": "Keyboard and screen reader pass on the header: Esc closes, focus order, focus trap, aria-expanded",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan",
+                "UI/UX audit"
+              ]
+            },
+            {
+              "id": "nav-8",
+              "text": "Footer Locations column with region links; /locations/ opens on a region from #region",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan"
+              ]
+            },
+            {
+              "id": "nav-9",
+              "text": "Verify: 24 city links in the page source on every template, nav inlink to every city in the crawl, no wrap at 1280px",
+              "status": "todo",
+              "owner": "Joshua",
+              "tags": [
+                "Nav plan"
               ]
             }
           ]
@@ -1257,6 +1363,18 @@
   "changelog": [
     {
       "date": "2026-12-28",
+      "text": "Staging (new) link is now staging.goinggreentransport.com; the crawl reads basic auth from STAGING_AUTH."
+    },
+    {
+      "date": "2026-12-28",
+      "text": "Page colors: cream and paper are now white."
+    },
+    {
+      "date": "2026-12-28",
+      "text": "Plan: Navigation rebuild group (nav-1 to nav-9) for SEO, the Locations mega dropdown, How It Works under Pricing and the icon fix; ux-13 and ux-14 added from the UI/UX audit."
+    },
+    {
+      "date": "2026-12-28",
       "text": "SEO audit tab now uses the Dec 28 audit as the source of truth for both sites; the Nov 20 audit and its reports were removed. Staging (new) re-scored SEO 7.5, GEO 7, AEO 6.5."
     },
     {
@@ -1310,7 +1428,7 @@
         },
         "staging": {
           "label": "Staging (new)",
-          "host": "goinggreentstg.wpenginepowered.com",
+          "host": "staging.goinggreentransport.com",
           "pages": 64,
           "scores": {
             "SEO": 7.5,
@@ -1350,7 +1468,7 @@
               },
               "staging": {
                 "s": "attention",
-                "t": "robots.txt Disallow: / and noindex, nofollow on every page. Correct for staging; flip at launch."
+                "t": "Behind basic auth, with noindex, nofollow in the meta tag and X-Robots-Tag header; robots.txt allows all. Correct for staging; flip at launch."
               },
               "future": {
                 "s": "good",
@@ -1674,7 +1792,7 @@
               },
               "staging": {
                 "s": "attention",
-                "t": "JSON-LD uses goinggreentstg.wpenginepowered.com (search-replace at deploy)."
+                "t": "JSON-LD uses staging.goinggreentransport.com (search-replace at deploy)."
               },
               "future": {
                 "s": "good",
@@ -1856,7 +1974,7 @@
       "overall": {
         "live": 4,
         "staging": 7.5,
-        "future": 8.5
+        "future": 8.6
       },
       "scores": [
         {
@@ -1874,9 +1992,13 @@
           "live": 6,
           "staging": 6,
           "note": "Production (current) has 4 clear items. Staging (new) has 8 items plus a button and is tight at 1280px.",
-          "future": 7.5,
+          "future": 8.5,
           "tasks": [
-            "ux-5"
+            "ux-5",
+            "nav-1",
+            "nav-2",
+            "nav-5",
+            "nav-7"
           ]
         },
         {
@@ -1913,7 +2035,8 @@
           "tasks": [
             "ux-4",
             "ux-6",
-            "ux-12"
+            "ux-12",
+            "nav-6"
           ]
         },
         {
@@ -1925,7 +2048,8 @@
           "tasks": [
             "ux-1",
             "ux-4",
-            "ux-7"
+            "ux-7",
+            "nav-7"
           ]
         },
         {
@@ -1975,7 +2099,9 @@
           "live": "Not on the site.",
           "staging": "Same service template with Request a Hemp Run.",
           "fix": "Confirm the CTA lands on the quote form with hemp pre-selected.",
-          "tasks": []
+          "tasks": [
+            "ux-13"
+          ]
         },
         {
           "page": "City page (Duluth)",
@@ -1984,7 +2110,8 @@
           "fix": "Remove \"Superior, WI\" and \"Cash or compliant\". Enlarge carousel dots.",
           "tasks": [
             "p1-9",
-            "p2-1"
+            "p2-1",
+            "ux-14"
           ]
         },
         {
@@ -2011,7 +2138,8 @@
           "staging": "\"This page took a wrong turn.\"",
           "fix": "Add links to Services, Locations, Get a Quote.",
           "tasks": [
-            "ux-11"
+            "ux-11",
+            "nav-9"
           ]
         }
       ],
@@ -2170,6 +2298,16 @@
           "id": "ux-12",
           "task": "ux-12",
           "when": "Later"
+        },
+        {
+          "id": "ux-13",
+          "task": "ux-13",
+          "when": "First two weeks after launch"
+        },
+        {
+          "id": "ux-14",
+          "task": "ux-14",
+          "when": "First two weeks after launch"
         }
       ]
     }

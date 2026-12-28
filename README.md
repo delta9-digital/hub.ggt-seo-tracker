@@ -18,7 +18,7 @@ Everything on the page comes from `data.json`. Edit it on GitHub (pencil icon) a
   - `kind: "uiux"` (`uiux-2026-12-28`): the Dec 28 UI/UX audit. `overall`, `scores[]` (`area`, `live`, `staging`, `note`; the Change badge is worked out from the two numbers), `pages[]`, `accessibility` (`columns`, `rows[].values`, `notCovered`) and `fixes[]`.
   - Each fix points at a plan task by id (`task`), and the page shows that task's current status, so update the status in `plan`, not in the audit. Three UI/UX fixes reuse existing tasks (`p1-9`, `p2-5`, `p1-11`); the rest are `ux-` tasks.
 - **After the plan (future state):** each SEO signal has a `future` cell `{s, t, tasks}`, and each UI/UX score has `future` (a projected score) and `tasks`. UI/UX `pages[].tasks` and `accessibility.rows[].future` work the same way, and `overall.future` is the average of the area projections. The page shows each linked task's current status and marks a cell "Reached" once every linked task is `done`, so keep statuses current in `plan` and the future view follows. SEO/GEO/AEO projected scores are the `target` values in `scores`; UI/UX projections are estimates.
-- **Task tags:** a plan task can carry `tags` (for example `"UI/UX audit"`), shown as a small pill. Link to a task with `#task-<id>` (for example `#task-ux-1`); it opens the Plan tab at that task.
+- **Task tags:** a plan task can carry `tags` (for example `"UI/UX audit"` or `"Nav plan"`; the `nav-` tasks come from the navigation plan, `docs/plans/03-ggt-nav-seo-uiux.md` in the site repo), shown as a small pill. Link to a task with `#task-<id>` (for example `#task-ux-1`); it opens the Plan tab at that task.
 - **Overview scores:** `scores[]` items take `dim`, `live`, `staging` and an optional `target`.
 - Bump `meta.lastUpdated` and add a line to `changelog` when something ships.
 
@@ -35,9 +35,11 @@ Search engines are blocked (`robots.txt` and a noindex meta tag).
 
 `scores`, `audits`, `plan`, `posts` and `changelog` are never touched. The full per-page records go to `crawls/YYYY-MM-DD.json` for diffing between crawls.
 
+Staging (new) is https://staging.goinggreentransport.com and sits behind HTTP basic auth. Give the crawl the login as `STAGING_AUTH=user:password npm run crawl`, or point `STAGING_AUTH_FILE` at a file holding `user:password`. It is sent to the staging host only (Playwright `httpCredentials` limited to that origin, plus an `Authorization` header on the script's own requests). Never commit it or put it in the workflow file: this repo is public. Without it, staging answers 401 and is skipped, keeping its existing values. The Action reads it from a `STAGING_AUTH` repository secret (not set yet).
+
 `node scripts/crawl.mjs --limit 3` is a quick test that writes nothing. `npm run check-page` opens the published page headless and checks every tab renders with no console errors.
 
-The crawl is read-only (GETs, one at a time, 500 ms apart) and blocks analytics/ads requests so it doesn't show up as traffic. If a site's sitemap can't be read (for example once the WP Engine staging is gone), that site is skipped and its existing values are kept.
+The crawl is read-only (GETs, one at a time, 500 ms apart) and blocks analytics/ads requests so it doesn't show up as traffic. If a site's sitemap can't be read (for example a 401 because `STAGING_AUTH` is missing), that site is skipped and its existing values are kept.
 
 A GitHub Action (`.github/workflows/crawl.yml`) can run the crawl and commit any change as `chore: weekly crawl YYYY-MM-DD`. **Its weekly schedule is off:** production (current, GoDaddy cPanel) serves GitHub's runner IPs a bot-challenge page ("One moment, please..."), so from Actions only staging (new) can be crawled. Run `npm run crawl` locally (about 20 minutes) and push. The Action can still be started by hand from the Actions tab; when production blocks it, the script skips production and keeps its existing values.
 

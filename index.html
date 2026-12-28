@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--forest:#133F2D;--forest-deep:#0d2c20;--highlight:#BBFD6A;--olive:#61724B;--cream:#EFE8D8;--paper:#FBF8EF;--gold:#C9A66B;--gray:#8E918F;--ink:#15271d;--red:#c2553d;--amber:#c9922e}
+:root{--forest:#133F2D;--forest-deep:#0d2c20;--highlight:#BBFD6A;--olive:#61724B;--white:#FFFFFF;--gold:#C9A66B;--gray:#8E918F;--ink:#15271d;--red:#c2553d;--amber:#c9922e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--forest);color:var(--cream);font:15px/1.6 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--forest);color:var(--white);font:15px/1.6 Inter,system-ui,sans-serif}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--highlight);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px 96px}
@@ -19,27 +19,27 @@ header{padding:48px 0 24px}
 h1{font:800 clamp(34px,6vw,60px)/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:10px 0}
 h1 span{color:var(--highlight)}
 .tag{font:13px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.lede{max-width:720px;color:rgba(239,232,216,.86);font-size:16px}
-.meta{font:11px 'DM Mono',monospace;letter-spacing:.08em;color:rgba(239,232,216,.6);margin-top:14px}
+.lede{max-width:720px;color:rgba(255,255,255,.86);font-size:16px}
+.meta{font:11px 'DM Mono',monospace;letter-spacing:.08em;color:rgba(255,255,255,.6);margin-top:14px}
 .meta a{color:var(--gold)}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--forest);display:flex;gap:6px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(201,166,107,.35);margin-bottom:28px}
-nav.tabs button{font:12px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--cream);border:1px solid rgba(201,166,107,.4);border-radius:999px;padding:8px 14px;cursor:pointer}
+nav.tabs button{font:12px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--white);border:1px solid rgba(201,166,107,.4);border-radius:999px;padding:8px 14px;cursor:pointer}
 nav.tabs button[aria-selected=true]{background:var(--highlight);color:var(--forest-deep);border-color:var(--highlight)}
 section[hidden]{display:none}
 h2{font:800 clamp(22px,3vw,30px)/1.1 'Bricolage Grotesque',sans-serif;margin:0 0 6px}
-.sub{color:rgba(239,232,216,.78);margin:0 0 20px;max-width:760px}
+.sub{color:rgba(255,255,255,.78);margin:0 0 20px;max-width:760px}
 .grid{display:grid;gap:16px}
 .g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}}
-.card{background:var(--paper);color:var(--ink);border-radius:18px;border:1px solid rgba(19,63,45,.12);box-shadow:0 24px 50px -28px rgba(0,0,0,.55);overflow:hidden}
-.card-h{gap:12px;background:var(--forest);color:var(--cream);padding:12px 18px;border-bottom:3px solid var(--highlight);display:flex;justify-content:space-between;align-items:center;font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.card{background:var(--white);color:var(--ink);border-radius:18px;border:1px solid rgba(19,63,45,.12);box-shadow:0 24px 50px -28px rgba(0,0,0,.55);overflow:hidden}
+.card-h{gap:12px;background:var(--forest);color:var(--white);padding:12px 18px;border-bottom:3px solid var(--highlight);display:flex;justify-content:space-between;align-items:center;font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .card-b{padding:18px}
 .score{display:flex;gap:18px;align-items:flex-start}
 .score div{flex:1}
 .score .n{font:800 34px/1 'Bricolage Grotesque',sans-serif}
 .score .l{font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
-.bar{height:8px;background:#e5e0d2;border-radius:999px;overflow:hidden;margin-top:12px;position:relative}
+.bar{height:8px;background:#e3e6e4;border-radius:999px;overflow:hidden;margin-top:12px;position:relative}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--forest);border-radius:999px}
 .bar b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--gold)}
 .kpi .n{font:800 40px/1 'Bricolage Grotesque',sans-serif;color:var(--forest)}
@@ -49,20 +49,20 @@ h2{font:800 clamp(22px,3vw,30px)/1.1 'Bricolage Grotesque',sans-serif;margin:0 0
 .s-launch,.s-doing{background:var(--gold);color:var(--forest-deep)}
 .s-warn{background:#f1dfb5;color:#6b4a12}
 .s-bad,.s-blocked{background:#f3cfc5;color:#7a2a17}
-.s-todo{background:#e6e3da;color:#4c5a51}
+.s-todo{background:#e7eae8;color:#4c5a51}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;font:10.5px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);padding:10px 12px;border-bottom:1px solid rgba(19,63,45,.18);background:#f4efe2;position:sticky;top:0}
+th{text-align:left;font:10.5px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);padding:10px 12px;border-bottom:1px solid rgba(19,63,45,.18);background:#f2f4f3;position:sticky;top:0}
 td{padding:10px 12px;border-bottom:1px solid rgba(19,63,45,.08);vertical-align:top}
 td.mono,.mono{font:12px 'DM Mono',monospace}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
 .note{color:#4c5a51;font-size:12.5px}
 .scroll{max-height:640px;overflow:auto}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.controls input,.controls select{font:13px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid rgba(201,166,107,.5);background:var(--forest-deep);color:var(--cream)}
+.controls input,.controls select{font:13px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid rgba(201,166,107,.5);background:var(--forest-deep);color:var(--white)}
 .phase{margin-bottom:22px}
 .phase .card-h{font-size:12px}
 .prog{display:flex;align-items:center;gap:10px;min-width:200px}
-.prog .bar{flex:1;margin:0;background:rgba(239,232,216,.2)}
+.prog .bar{flex:1;margin:0;background:rgba(255,255,255,.2)}
 .prog .bar i{background:var(--highlight)}
 .goal{color:#36473d;margin:0 0 12px}
 .grp h4{font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-bottom:6px;border-bottom:1px solid rgba(201,166,107,.4);margin:16px 0 4px}
@@ -81,7 +81,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .s-a-good{background:var(--highlight);color:var(--forest-deep)}
 .s-a-attention{background:#f1dfb5;color:#6b4a12}
 .s-a-critical{background:#f3cfc5;color:#7a2a17}
-.s-a-missing{background:var(--paper);color:#7a2a17;border:1px dashed #c2553d;padding:2px 8px}
+.s-a-missing{background:var(--white);color:#7a2a17;border:1px dashed #c2553d;padding:2px 8px}
 .xscroll{overflow-x:auto}
 .audit td{width:28%}.audit td:first-child{width:16%}
 .dims td{width:33%}.dims td:first-child{width:12%}.dims td:last-child{width:22%}
@@ -100,7 +100,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .task.flash{background:#eef6dc;border-radius:8px;transition:background .6s}
 .audit-block{margin:0}
 .uix td{width:auto}.uix td:first-child{width:18%}
-.uix .tot td{font-weight:600;background:#f4efe2}
+.uix .tot td{font-weight:600;background:#f2f4f3}
 .fixes a{color:var(--forest);font-weight:500}
 .fixes .mono{white-space:nowrap}
 a.chip{text-decoration:none;margin:4px 4px 0 0;cursor:pointer;text-transform:none;letter-spacing:.02em}
@@ -116,7 +116,7 @@ a.chip:hover{outline:1px solid var(--forest)}
 .g3s{grid-template-columns:repeat(3,1fr)}
 @media(max-width:980px){.g3s{grid-template-columns:1fr}}
 .est{font:10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55);letter-spacing:.06em}
+footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(255,255,255,.55);letter-spacing:.06em}
 </style>
 </head>
 <body>

@@ -10,6 +10,10 @@
 //
 // Read-only: GET requests only, one at a time. Analytics/ads requests are blocked in the
 // browser so the crawl doesn't show up as traffic in the client's GA.
+//
+// Staging (new) sits behind HTTP basic auth. Pass it as STAGING_AUTH=user:password, or
+// STAGING_AUTH_FILE=path/to/file holding user:password. It is sent to the staging host only.
+// Never commit it: this repo is public.
 
 import { chromium } from "playwright";
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
@@ -38,6 +42,18 @@ const LIMIT = args.includes("--limit") ? Number(args[args.indexOf("--limit") + 1
 const DRY = LIMIT > 0 || args.includes("--dry-run");
 const FROM = args.includes("--from") ? args[args.indexOf("--from") + 1] : null;
 
+// ---------- Staging basic auth (sent to the staging host only) ----------
+let stagingAuth = process.env.STAGING_AUTH || "";
+if (!stagingAuth && process.env.STAGING_AUTH_FILE) stagingAuth = (await readFile(process.env.STAGING_AUTH_FILE, "utf8")).trim();
+const AUTH = stagingAuth.includes(":")
+  ? { user: stagingAuth.slice(0, stagingAuth.indexOf(":")), pass: stagingAuth.slice(stagingAuth.indexOf(":") + 1) }
+  : null;
+let stagingHost = null; // set from data.meta.staging below
+const authHeader = (url) =>
+  AUTH && stagingHost && new URL(url).host === stagingHost
+    ? { Authorization: "Basic " + Buffer.from(`${AUTH.user}:${AUTH.pass}`).toString("base64") }
+    : {};
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let crawlDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date());
 const log = (...a) => console.log(...a);
@@ -45,7 +61,7 @@ const log = (...a) => console.log(...a);
 // ---------- HTTP helpers (polite, retry once on 429) ----------
 async function get(url, opts = {}) {
   for (let attempt = 0; attempt < 2; attempt++) {
-    const res = await fetch(url, { headers: { "User-Agent": UA }, ...opts });
+    const res = await fetch(url, { ...opts, headers: { "User-Agent": UA, ...authHeader(url) } });
     if (res.status !== 429 || attempt) return res;
     const wait = Math.min(Number(res.headers.get("retry-after")) || 30, 120) * 1000;
     log(`  429 on ${url}, waiting ${wait / 1000}s`);
@@ -103,7 +119,8 @@ function extract(phrases) {
     Object.values(n).forEach(walk);
   };
   for (const s of document.querySelectorAll('script[type="application/ld+json"]')) {
-    if (s.textContent.includes("wpenginepowered.com")) wpe = true;
+    // Any non-production host in the schema (old WP Engine staging, staging subdomain).
+    if (/wpenginepowered\.com|staging\.goinggreentransport\.com/.test(s.textContent)) wpe = true;
     try {
       walk(JSON.parse(s.textContent));
     } catch {
@@ -167,7 +184,13 @@ async function crawlSite(browser, base, label) {
   const robotsTxt = /^\s*</.test(robotsBody) || !robotsRes.ok ? null : robotsBody;
   const { children, urls } = await readSitemaps(base);
   log(`  ${children.length} sitemaps, ${urls.length} URLs`);
-  const ctx = await browser.newContext({ userAgent: UA, viewport: { width: 1366, height: 900 } });
+  const host = new URL(base).host;
+  const ctx = await browser.newContext({
+    userAgent: UA,
+    viewport: { width: 1366, height: 900 },
+    // origin limits the credentials to this site; other hosts (fonts, CDNs) never see them.
+    ...(AUTH && host === stagingHost ? { httpCredentials: { username: AUTH.user, password: AUTH.pass, origin: new URL(base).origin } } : {}),
+  });
   await ctx.route("**/*", (r) => (BLOCK_HOSTS.test(r.request().url()) ? r.abort() : r.continue()));
   const page = await ctx.newPage();
   const pages = [];
@@ -283,6 +306,8 @@ function guessType(p, sitemap) {
 // ---------- Main ----------
 const raw = await readFile(DATA, "utf8");
 const data = JSON.parse(raw);
+stagingHost = new URL(data.meta.staging).host;
+if (!AUTH && !FROM) log(`No STAGING_AUTH set: ${stagingHost} will likely answer 401 and be skipped.`);
 let sites = {};
 let redirectChecks = null;
 if (FROM) {

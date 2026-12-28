@@ -28,6 +28,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run crawl
+        env:
+          # Staging basic auth (user:password). Set it under Settings > Secrets > Actions; empty means staging is skipped.
+          STAGING_AUTH: ${{ secrets.STAGING_AUTH }}
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
