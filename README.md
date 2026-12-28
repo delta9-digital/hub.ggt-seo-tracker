@@ -11,6 +11,7 @@ Everything on the page comes from `data.json`. Edit it on GitHub (pencil icon) a
 - **Redirect:** set `confirmed301` to `true` once `curl -I` shows a 301.
 - **Comparison row:** `status` is `good`, `launch`, `warn` or `bad`.
 - **Scores / crawl date:** `scores` and `meta.lastCrawl`.
+- **Audits tab:** `audits` holds the Nov 20 production and staging audits (original reports in `audits/`). Each signal has `live`, `staging` and `now` cells, each `{s, t}` with `s` one of `good`, `attention`, `critical`, `missing` (or null). Update `now` and `audits.nowDate` after a crawl; the crawl script never writes `audits`.
 - Bump `meta.lastUpdated` and add a line to `changelog` when something ships.
 
 Search engines are blocked (`robots.txt` and a noindex meta tag).
@@ -24,7 +25,7 @@ Search engines are blocked (`robots.txt` and a noindex meta tag).
 - `redirects[].confirmed301` (staging request with redirects off must return exactly 301 to `to`)
 - the live/staging text of the comparison rows Pages in sitemap, Indexing, Canonical tags, Domain in schema, Open Graph image, Image alt attributes, Long titles (60+ chars), Blog posts. A note in parentheses is kept when the crawled value is the same. Statuses are never changed: the script prints every changed row so you can update the status by hand.
 
-`scores`, `plan`, `posts` and `changelog` are never touched. The full per-page records go to `crawls/YYYY-MM-DD.json` for diffing between crawls.
+`scores`, `audits`, `plan`, `posts` and `changelog` are never touched. The full per-page records go to `crawls/YYYY-MM-DD.json` for diffing between crawls.
 
 `node scripts/crawl.mjs --limit 3` is a quick test that writes nothing. `npm run check-page` opens the published page headless and checks every tab renders with no console errors.
 

@@ -76,6 +76,22 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .log li{margin:0 0 8px}
 .log .d{font:12px 'DM Mono',monospace;color:var(--gold);margin-right:8px}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.g2{grid-template-columns:1fr 1fr}
+@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.s-a-good{background:var(--highlight);color:var(--forest-deep)}
+.s-a-attention{background:#f1dfb5;color:#6b4a12}
+.s-a-critical{background:#f3cfc5;color:#7a2a17}
+.s-a-missing{background:transparent;color:#7a2a17;border:1px dashed #c2553d;padding:2px 8px}
+.xscroll{overflow-x:auto}
+.audit td{width:28%}.audit td:first-child{width:16%}
+.dims td{width:42%}.dims td:first-child{width:16%}
+.audit table{min-width:860px}
+.audit .f{display:block;margin-top:5px;color:#36473d}
+.audit .now{background:#f4f8ea}
+.audit .none{color:#8e918f}
+.total{font:800 44px/1 'Bricolage Grotesque',sans-serif;color:var(--forest)}
+.total small{font-size:18px;color:var(--olive)}
+.dl a{color:var(--gold);margin-right:16px}
 footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55);letter-spacing:.06em}
 </style>
 </head>
@@ -84,7 +100,7 @@ footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55)
 <header>
   <div class="eyebrow">Going Green Transport · Website relaunch</div>
   <h1>SEO <span>tracker</span></h1>
-  <div class="tag">Staging vs live · SEO / GEO / AEO plan</div>
+  <div class="tag">Staging vs live · Audits · SEO / GEO / AEO plan</div>
   <p class="lede">Where the new site stands against the live one, and how far the 90-day improvement plan has come. All content on this page comes from <code>data.json</code>; change a status there and the page updates.</p>
   <div class="meta" id="meta"></div>
 </header>
@@ -92,6 +108,7 @@ footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55)
 <nav class="tabs" role="tablist">
   <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
   <button role="tab" data-tab="compare">Staging vs live</button>
+  <button role="tab" data-tab="audits">Audits</button>
   <button role="tab" data-tab="pages">Pages</button>
   <button role="tab" data-tab="plan">Plan</button>
   <button role="tab" data-tab="content">Content</button>
@@ -100,6 +117,7 @@ footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55)
 
 <section id="overview"></section>
 <section id="compare" hidden></section>
+<section id="audits" hidden></section>
 <section id="pages" hidden></section>
 <section id="plan" hidden></section>
 <section id="content" hidden></section>
@@ -109,7 +127,7 @@ footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55)
 </div>
 
 <script>
-const LABEL={done:"Done",doing:"In progress",todo:"Not started",blocked:"Blocked",good:"Better on staging",launch:"Fix at launch",warn:"Needs work",bad:"Still an issue"};
+const LABEL={"a-good":"Good","a-attention":"Needs attention","a-critical":"Critical","a-missing":"Missing",done:"Done",doing:"In progress",todo:"Not started",blocked:"Blocked",good:"Better on staging",launch:"Fix at launch",warn:"Needs work",bad:"Still an issue"};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const badge=s=>`<span class="badge s-${s}">${LABEL[s]||s}</span>`;
 const fmtDate=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
@@ -151,6 +169,33 @@ function renderCompare(d){
   <h2 style="margin-top:32px">Redirects to confirm</h2><p class="sub">Retired live URLs and where staging sends them. Flip <code>confirmed301</code> to true once a header check shows 301.</p>
   <div class="card"><table><thead><tr><th>From</th><th>To</th><th>301 confirmed</th></tr></thead>
   <tbody>${d.redirects.map(r=>`<tr><td class="mono">${esc(r.from)}</td><td class="mono">${esc(r.to)}</td><td>${badge(r.confirmed301?"done":"todo")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderAudits(d){
+  const a=d.audits; if(!a) return "<p>No audits in data.json.</p>";
+  const S=a.sites, dims=Object.keys(S.live.scores), sum=o=>Object.values(o).reduce((x,y)=>x+y,0);
+  const cell=(c,cls="")=>`<td class="${cls}">${c&&c.s?badge("a-"+c.s):""}<span class="f${c&&c.t?"":" none"}">${c&&c.t?esc(c.t):"—"}</span></td>`;
+  const site=k=>`<div class="card"><div class="card-h"><span>${esc(S[k].label)} · ${esc(S[k].host)}</span><span>${S[k].pages} URLs</span></div><div class="card-b">
+    <div class="score"><div><div class="total">${sum(S[k].scores)}<small>/30</small></div><div class="l">Combined</div></div>${dims.map(x=>`<div><div class="n">${S[k].scores[x]}</div><div class="l">${x}</div></div>`).join("")}</div>
+    <p class="note" style="margin:14px 0 0">${esc(S[k].summary)}</p></div></div>`;
+  const open=r=>r.now&&r.now.s&&r.now.s!=="good";
+  return `<h2>Audits: production vs staging</h2><p class="sub">The ${fmtDate(a.date)} ${esc(a.source)}, run on both sites. The last column is what the ${fmtDate(a.nowDate)} crawl and spot checks show now on staging (the site that launches), with production where it differs.</p>
+  <p class="dl">${a.reports.map(r=>`<a href="${esc(r.file)}" download>${esc(r.label)} (.docx)</a>`).join("")}</p>
+  <div class="grid g2" style="margin-bottom:16px">${site("live")}${site("staging")}</div>
+  <div class="card audit dims" style="margin-bottom:24px"><div class="xscroll"><table><thead><tr><th>Dimension</th><th>Production</th><th>Staging</th></tr></thead><tbody>
+  ${a.dimensions.map(x=>`<tr><td><strong>${x.dim}</strong></td><td><strong>${S.live.scores[x.dim]}/10</strong><span class="f">${esc(x.live)}</span></td><td><strong>${S.staging.scores[x.dim]}/10</strong><span class="f">${esc(x.staging)}</span></td></tr>`).join("")}</tbody></table></div></div>
+  <div class="controls"><select id="af" aria-label="Show signals"><option value="">All ${a.sections.reduce((n,s)=>n+s.rows.length,0)} signals</option><option value="open">Still open now</option><option value="fixed">Fixed since the audit</option></select></div>
+  <div class="legend">${["a-good","a-attention","a-critical","a-missing"].map(badge).join("")}</div>
+  <div id="arows">${a.sections.map((sec,i)=>`<div class="card audit" data-sec="${i}" style="margin-bottom:18px"><div class="card-h"><span>${esc(sec.title)}</span><span></span></div><div class="xscroll"><table>
+    <thead><tr><th>Signal</th><th>Production · ${fmtDate(a.date)}</th><th>Staging · ${fmtDate(a.date)}</th><th>Now · ${fmtDate(a.nowDate)}</th></tr></thead><tbody>
+    ${sec.rows.map(r=>`<tr data-open="${open(r)}" data-fixed="${!!(r.now&&r.now.s==="good"&&r.staging&&r.staging.s&&r.staging.s!=="good")}"><td><strong>${esc(r.signal)}</strong></td>${cell(r.live)}${cell(r.staging)}${cell(r.now,"now")}</tr>`).join("")}
+    </tbody></table></div></div>`).join("")}</div>`;
+}
+function filterAudits(){
+  const v=document.getElementById("af").value;
+  document.querySelectorAll("#arows .card").forEach(card=>{let shown=0;
+    card.querySelectorAll("tbody tr").forEach(tr=>{const ok=!v||tr.dataset[v]==="true";tr.hidden=!ok;shown+=ok;});
+    card.hidden=!shown;});
 }
 
 function renderPages(d){
@@ -202,9 +247,10 @@ function tabs(){
 
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   document.getElementById("meta").innerHTML=`Last crawl ${fmtDate(d.meta.lastCrawl)} · Updated ${fmtDate(d.meta.lastUpdated)} · <a href="${d.meta.live}">live</a> · <a href="${d.meta.staging}">staging</a>`;
-  overview.innerHTML=renderOverview(d); compare.innerHTML=renderCompare(d); pages.innerHTML=renderPages(d);
+  overview.innerHTML=renderOverview(d); compare.innerHTML=renderCompare(d); audits.innerHTML=renderAudits(d); pages.innerHTML=renderPages(d);
   plan.innerHTML=renderPlan(d); content.innerHTML=renderContent(d); log.innerHTML=renderLog(d);
   ["pq","pt","ps"].forEach(id=>document.getElementById(id).addEventListener("input",()=>fillPages(d)));
+  document.getElementById("af")?.addEventListener("input",filterAudits);
   fillPages(d); tabs();
 }).catch(e=>{document.getElementById("overview").innerHTML=`<p>Could not load data.json: ${esc(e.message)}</p>`});
 </script>
