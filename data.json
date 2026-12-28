@@ -1257,6 +1257,10 @@
   "changelog": [
     {
       "date": "2026-12-28",
+      "text": "Split the Audits tab into two tabs: SEO audit and UI/UX audit. Old #audits links open the SEO audit."
+    },
+    {
+      "date": "2026-12-28",
       "text": "Audits tab: added an After the plan view for staging (new), with the linked plan tasks and their status. SEO/GEO/AEO use the plan targets; UI/UX scores are estimates (overall 8.5)."
     },
     {

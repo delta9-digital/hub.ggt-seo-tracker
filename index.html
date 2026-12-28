@@ -33,7 +33,7 @@ h2{font:800 clamp(22px,3vw,30px)/1.1 'Bricolage Grotesque',sans-serif;margin:0 0
 @media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}}
 .card{background:var(--paper);color:var(--ink);border-radius:18px;border:1px solid rgba(19,63,45,.12);box-shadow:0 24px 50px -28px rgba(0,0,0,.55);overflow:hidden}
-.card-h{background:var(--forest);color:var(--cream);padding:12px 18px;border-bottom:3px solid var(--highlight);display:flex;justify-content:space-between;align-items:center;font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.card-h{gap:12px;background:var(--forest);color:var(--cream);padding:12px 18px;border-bottom:3px solid var(--highlight);display:flex;justify-content:space-between;align-items:center;font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .card-b{padding:18px}
 .score{display:flex;gap:18px;align-items:flex-start}
 .score div{flex:1}
@@ -98,7 +98,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .s-tag{background:#e3ecd6;color:var(--forest);margin-left:6px;text-transform:none;letter-spacing:0}
 .task{scroll-margin-top:90px}
 .task.flash{background:#eef6dc;border-radius:8px;transition:background .6s}
-.audit-block{margin-top:44px;padding-top:28px;border-top:1px solid rgba(201,166,107,.35)}
+.audit-block{margin:0}
 .uix td{width:auto}.uix td:first-child{width:18%}
 .uix .tot td{font-weight:600;background:#f4efe2}
 .fixes a{color:var(--forest);font-weight:500}
@@ -130,7 +130,8 @@ footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55)
 <nav class="tabs" role="tablist">
   <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
   <button role="tab" data-tab="compare">Staging (new) vs production (current)</button>
-  <button role="tab" data-tab="audits">Audits</button>
+  <button role="tab" data-tab="seo-audit">SEO audit</button>
+  <button role="tab" data-tab="uiux-audit">UI/UX audit</button>
   <button role="tab" data-tab="pages">Pages</button>
   <button role="tab" data-tab="plan">Plan</button>
   <button role="tab" data-tab="content">Content</button>
@@ -139,7 +140,8 @@ footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55)
 
 <section id="overview"></section>
 <section id="compare" hidden></section>
-<section id="audits" hidden></section>
+<section id="seo-audit" hidden></section>
+<section id="uiux-audit" hidden></section>
 <section id="pages" hidden></section>
 <section id="plan" hidden></section>
 <section id="content" hidden></section>
@@ -169,7 +171,7 @@ function renderOverview(d){
   const lc=counts(launch);
   const issues=d.comparison.filter(x=>x.status==="launch"||x.status==="bad");
   return `
-  <h2>Overview</h2><p class="sub">SEO, GEO and AEO scores are from the Nov 20 audit, UI/UX from the Dec 28 audit (see Audits). Progress is counted from the plan tasks below.</p>
+  <h2>Overview</h2><p class="sub">SEO, GEO and AEO scores are from the Nov 20 audit, UI/UX from the Dec 28 audit (see the SEO audit and UI/UX audit tabs). Progress is counted from the plan tasks below.</p>
   <div class="grid ${d.scores.length>3?"g4":"g3"}" style="margin-bottom:16px">${d.scores.map(s=>`
     <div class="card"><div class="card-h"><span>${esc(s.dim)}</span><span>${s.target!=null?`target ${s.target}/10`:"out of 10"}</span></div><div class="card-b">
       <div class="score"><div><div class="n">${s.live}</div><div class="l">Production (current)</div></div><div><div class="n">${s.staging}</div><div class="l">Staging (new)</div></div>${s.target!=null?`<div><div class="n" style="color:var(--olive)">${s.target}</div><div class="l">Target</div></div>`:""}</div>
@@ -197,12 +199,13 @@ function renderCompare(d){
   <tbody>${d.redirects.map(r=>`<tr><td class="mono">${esc(r.from)}</td><td class="mono">${esc(r.to)}</td><td>${badge(r.confirmed301?"done":"todo")}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
-function renderAudits(d){
+function renderAudits(d,kind){
   const list=Array.isArray(d.audits)?d.audits:d.audits?[d.audits]:[];
   const seo=list.find(a=>a.kind==="seo"||!a.kind), ux=list.find(a=>a.kind==="uiux");
   if(!seo&&!ux) return "<p>No audits in data.json.</p>";
   TASKS=Object.fromEntries(tasksOf(d).map(t=>[t.id,t]));
-  return (seo?renderSeoAudit(seo,d):"")+(ux?renderUxAudit(ux,d):"");
+  if(kind==="uiux") return ux?renderUxAudit(ux,d):"<p>No UI/UX audit in data.json.</p>";
+  return seo?renderSeoAudit(seo,d):"<p>No SEO audit in data.json.</p>";
 }
 function renderSeoAudit(a,d){
   const S=a.sites, dims=Object.keys(S.live.scores), sum=o=>Object.values(o).reduce((x,y)=>x+y,0);
@@ -217,7 +220,7 @@ function renderSeoAudit(a,d){
   const planCard=`<div class="card"><div class="card-h"><span>Staging (new) after the plan</span><span></span></div><div class="card-b">
     <div class="score"><div><div class="total">${dims.reduce((n,x)=>n+(tgt[x]??0),0)}<small>/30</small></div><div class="l">Combined</div></div>${dims.map(x=>`<div><div class="n">${tgt[x]??""}</div><div class="l">${x}</div></div>`).join("")}</div>
     <p class="note" style="margin:14px 0 0">Targets from the 90-day plan. The last column of each table below shows what gets staging (new) there and how far each piece has come.</p></div></div>`;
-  return `<h2>Audits: production (current) vs staging (new)</h2><p class="sub">The ${fmtDate(a.date)} ${esc(a.source)}, run on both sites. Now is what the ${fmtDate(a.nowDate)} crawl and spot checks show on staging (new), the site that launches, with production (current) where it differs. After the plan is where staging (new) should end up once the linked plan tasks are done; click a task to open it in the Plan.</p>
+  return `<h2>SEO / GEO / AEO audit: production (current) vs staging (new)</h2><p class="sub">The ${fmtDate(a.date)} ${esc(a.source)}, run on both sites. Now is what the ${fmtDate(a.nowDate)} crawl and spot checks show on staging (new), the site that launches, with production (current) where it differs. After the plan is where staging (new) should end up once the linked plan tasks are done; click a task to open it in the Plan.</p>
   <p class="dl">${a.reports.map(r=>`<a href="${esc(r.file)}" download>${esc(r.label)} (.docx)</a>`).join("")}</p>
   <div class="grid g3s" style="margin-bottom:16px">${site("live")}${site("staging")}${planCard}</div>
   <div class="card audit dims" style="margin-bottom:24px"><div class="xscroll"><table><thead><tr><th>Dimension</th><th>Production (current)</th><th>Staging (new)</th><th>After the plan</th></tr></thead><tbody>
@@ -237,7 +240,7 @@ function renderUxAudit(a,d){
   const fixes=a.fixes.map(f=>{const t=tasks[f.task];
     return `<tr><td class="mono">${esc(f.id)}</td><td>${esc(f.when)}</td><td>${t?`<a href="#task-${esc(t.id)}">${esc(t.text)}</a>${t.id!==f.id?`<div class="note">Tracked as ${esc(t.id)} from the SEO audit</div>`:""}`:`<span class="note">Task ${esc(f.task)} not found in the plan</span>`}</td><td>${t?badge(t.status):""}</td></tr>`;}).join("");
   const done=a.fixes.filter(f=>tasks[f.task]?.status==="done").length;
-  return `<div class="audit-block" id="uiux-audit"><h2>${esc(a.title)}</h2><p class="sub">${fmtDate(a.date)} · ${esc(a.method)}${a.doc?` <a href="${esc(a.doc)}" style="color:var(--gold)">Source doc</a> (private).`:""} After the plan scores are estimates of where each area lands once its linked tasks are done; the overall is their average, the same way the audit's overall works.</p>
+  return `<div class="audit-block"><h2>${esc(a.title)}</h2><p class="sub">${fmtDate(a.date)} · ${esc(a.method)}${a.doc?` <a href="${esc(a.doc)}" style="color:var(--gold)">Source doc</a> (private).`:""} After the plan scores are estimates of where each area lands once its linked tasks are done; the overall is their average, the same way the audit's overall works.</p>
   <div class="card" style="margin-bottom:16px"><div class="card-h"><span>UI/UX audit · ${fmtDate(a.date)}</span><span>out of 10</span></div><div class="card-b">
     <div class="score" style="max-width:640px"><div><div class="total">${a.overall.live}<small>/10</small></div><div class="l">${P}</div></div><div><div class="total">${a.overall.staging}<small>/10</small></div><div class="l">${S}</div></div>${a.overall.future!=null?`<div><div class="total" style="color:var(--olive)">${a.overall.future}<small>/10</small></div><div class="l">After the plan <span class="est">estimate</span></div></div>`:""}</div>
     <p class="note" style="margin:14px 0 0;max-width:860px">${esc(a.summary)}</p></div></div>
@@ -309,17 +312,18 @@ function tabs(){
     document.querySelectorAll("main section, body section").forEach(s=>s.hidden=s.id!==b.dataset.tab);
     history.replaceState(null,"","#"+b.dataset.tab);
   }));
-  const go=()=>{const h=location.hash.slice(1);
+  const ALIAS={audits:"seo-audit",seo:"seo-audit",uiux:"uiux-audit"};
+  const go=()=>{let h=location.hash.slice(1); h=ALIAS[h]||h;
     if(h.startsWith("task-")){const el=document.getElementById(h); if(!el) return;
       document.querySelector('nav.tabs button[data-tab="plan"]').click();
       el.scrollIntoView({block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),2000); return;}
-    const b=document.querySelector(`nav.tabs button[data-tab="${h}"]`); if(b) b.click();};
+    const b=document.querySelector(`nav.tabs button[data-tab="${h}"]`); if(b){b.click(); window.scrollTo(0,0);}};
   window.addEventListener("hashchange",go); go();
 }
 
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   document.getElementById("meta").innerHTML=`Last crawl ${fmtDate(d.meta.lastCrawl)} · Updated ${fmtDate(d.meta.lastUpdated)} · <a href="${d.meta.live}">production (current)</a> · <a href="${d.meta.staging}">staging (new)</a>`;
-  overview.innerHTML=renderOverview(d); compare.innerHTML=renderCompare(d); audits.innerHTML=renderAudits(d); pages.innerHTML=renderPages(d);
+  overview.innerHTML=renderOverview(d); compare.innerHTML=renderCompare(d); document.getElementById("seo-audit").innerHTML=renderAudits(d,"seo"); document.getElementById("uiux-audit").innerHTML=renderAudits(d,"uiux"); pages.innerHTML=renderPages(d);
   plan.innerHTML=renderPlan(d); content.innerHTML=renderContent(d); log.innerHTML=renderLog(d);
   ["pq","pt","ps"].forEach(id=>document.getElementById(id).addEventListener("input",()=>fillPages(d)));
   document.getElementById("af")?.addEventListener("input",filterAudits);
