@@ -14,3 +14,20 @@ Everything on the page comes from `data.json`. Edit it on GitHub (pencil icon) a
 - Bump `meta.lastUpdated` and add a line to `changelog` when something ships.
 
 Search engines are blocked (`robots.txt` and a noindex meta tag).
+
+## Crawl
+
+`npm run crawl` re-crawls live and staging (Node 20+, Playwright Chromium: `npm ci && npx playwright install chromium` once) and rewrites only the crawl-derived parts of `data.json`:
+
+- `meta.lastCrawl`
+- `pages` (rebuilt from both sitemaps; existing `type` and `note` kept, new rows get a guessed `type`)
+- `redirects[].confirmed301` (staging request with redirects off must return exactly 301 to `to`)
+- the live/staging text of the comparison rows Pages in sitemap, Indexing, Canonical tags, Domain in schema, Open Graph image, Image alt attributes, Long titles (60+ chars), Blog posts. A note in parentheses is kept when the crawled value is the same. Statuses are never changed: the script prints every changed row so you can update the status by hand.
+
+`scores`, `plan`, `posts` and `changelog` are never touched. The full per-page records go to `crawls/YYYY-MM-DD.json` for diffing between crawls.
+
+`node scripts/crawl.mjs --limit 3` is a quick test that writes nothing. `npm run check-page` opens the published page headless and checks every tab renders with no console errors.
+
+The crawl is read-only (GETs, one at a time, 500 ms apart) and blocks analytics/ads requests so it doesn't show up as traffic. If a site's sitemap can't be read (for example once the WP Engine staging is gone), that site is skipped and its existing values are kept.
+
+A GitHub Action (`.github/workflows/crawl.yml`) runs the crawl Mondays at about 8 am Central and commits any change as `chore: weekly crawl YYYY-MM-DD`. It can also be run by hand from the Actions tab.
