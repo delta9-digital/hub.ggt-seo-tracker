@@ -11,7 +11,7 @@
 // Read-only: GET requests only, one at a time. Analytics/ads requests are blocked in the
 // browser so the crawl doesn't show up as traffic in the client's GA.
 //
-// Staging (new) sits behind HTTP basic auth. Pass it as STAGING_AUTH=user:password, or
+// If staging (new) is behind HTTP basic auth (it was until Dec 28), pass it as STAGING_AUTH=user:password, or
 // STAGING_AUTH_FILE=path/to/file holding user:password. It is sent to the staging host only.
 // Never commit it: this repo is public.
 
@@ -307,7 +307,6 @@ function guessType(p, sitemap) {
 const raw = await readFile(DATA, "utf8");
 const data = JSON.parse(raw);
 stagingHost = new URL(data.meta.staging).host;
-if (!AUTH && !FROM) log(`No STAGING_AUTH set: ${stagingHost} will likely answer 401 and be skipped.`);
 let sites = {};
 let redirectChecks = null;
 if (FROM) {
