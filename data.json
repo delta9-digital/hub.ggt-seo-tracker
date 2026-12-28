@@ -1,0 +1,1170 @@
+{
+  "meta": {
+    "site": "goinggreentransport.com",
+    "live": "https://goinggreentransport.com",
+    "staging": "https://goinggreentstg.wpenginepowered.com",
+    "lastCrawl": "2026-12-28",
+    "lastUpdated": "2026-12-28",
+    "planDoc": "https://claude.ai/artifact/TMSkyrsbFwS15bhvQy7PyS",
+    "keywordSheet": "https://claude.ai/artifact/HZKpNNszxk1mfDfQJb14Vu"
+  },
+  "scores": [
+    {
+      "dim": "SEO",
+      "live": 6,
+      "staging": 7,
+      "target": 8
+    },
+    {
+      "dim": "GEO",
+      "live": 5,
+      "staging": 7,
+      "target": 8
+    },
+    {
+      "dim": "AEO",
+      "live": 6,
+      "staging": 6,
+      "target": 8
+    }
+  ],
+  "comparison": [
+    {
+      "signal": "Pages in sitemap",
+      "live": "59",
+      "staging": "64",
+      "status": "good",
+      "note": "All 59 live URLs kept or redirected; 8 new pages."
+    },
+    {
+      "signal": "Indexing",
+      "live": "index, follow; robots.txt allows all",
+      "staging": "noindex, nofollow; robots.txt Disallow: /",
+      "status": "launch",
+      "note": "Correct for staging. Must flip at launch."
+    },
+    {
+      "signal": "Canonical tags",
+      "live": "Self-referencing on every page",
+      "staging": "None (Yoast drops them on noindex)",
+      "status": "launch",
+      "note": "Verify they return on production."
+    },
+    {
+      "signal": "Domain in schema",
+      "live": "goinggreentransport.com",
+      "staging": "goinggreentstg.wpenginepowered.com",
+      "status": "launch",
+      "note": "Search-replace on deploy."
+    },
+    {
+      "signal": "Hemp coverage",
+      "live": "1 FAQ answer",
+      "staging": "Service page + homepage, services, footer, 6 service pages",
+      "status": "good",
+      "note": null
+    },
+    {
+      "signal": "Organization schema",
+      "live": "LocalBusiness only, no sameAs",
+      "staging": "Organization + logo + sameAs (FB, IG, Maps)",
+      "status": "good",
+      "note": "Add LinkedIn to sameAs."
+    },
+    {
+      "signal": "Service schema",
+      "live": "Homepage only",
+      "staging": "Every page (OfferCatalog incl. Hemp Transport)",
+      "status": "good",
+      "note": null
+    },
+    {
+      "signal": "City schema",
+      "live": "None",
+      "staging": "City + GeoCoordinates on 24 pages",
+      "status": "good",
+      "note": null
+    },
+    {
+      "signal": "Open Graph image",
+      "live": "Missing on posts, guides, service pages",
+      "staging": "On every page",
+      "status": "good",
+      "note": null
+    },
+    {
+      "signal": "Image alt attributes",
+      "live": "Few images, none missing",
+      "staging": "None missing",
+      "status": "good",
+      "note": null
+    },
+    {
+      "signal": "Long titles (60+ chars)",
+      "live": "7",
+      "staging": "6 (3 guides still 89-106)",
+      "status": "warn",
+      "note": null
+    },
+    {
+      "signal": "City page duplication",
+      "live": "~97% identical",
+      "staging": "~96% identical",
+      "status": "bad",
+      "note": "Duluth still lists Superior, WI."
+    },
+    {
+      "signal": "Article author",
+      "live": "Person \"Rim\"",
+      "staging": "Byline Going Green Transport; schema still \"Rim\"",
+      "status": "bad",
+      "note": null
+    },
+    {
+      "signal": "Footer service links",
+      "live": "Redirecting /services/... paths",
+      "staging": "Direct links",
+      "status": "good",
+      "note": null
+    },
+    {
+      "signal": "/quote-thank-you/",
+      "live": "Indexable",
+      "staging": "Still 200, in sitemap",
+      "status": "warn",
+      "note": "Noindex for production."
+    },
+    {
+      "signal": "Typo slug /annabis-...",
+      "live": "Present",
+      "staging": "Present",
+      "status": "warn",
+      "note": "301 at launch."
+    },
+    {
+      "signal": "OCM license number",
+      "live": "Not shown",
+      "staging": "Not shown",
+      "status": "warn",
+      "note": null
+    },
+    {
+      "signal": "Blog posts",
+      "live": "18 (last May 21)",
+      "staging": "18",
+      "status": "warn",
+      "note": "No new posts yet; see content calendar."
+    }
+  ],
+  "redirects": [
+    {
+      "from": "/contact-us/",
+      "to": "/get-a-quote/",
+      "confirmed301": false
+    },
+    {
+      "from": "/cannabis-transport-locations-mn/",
+      "to": "/locations/",
+      "confirmed301": false
+    },
+    {
+      "from": "/contact/",
+      "to": "/get-a-quote/",
+      "confirmed301": false
+    },
+    {
+      "from": "/author/rim/",
+      "to": "/",
+      "confirmed301": false
+    },
+    {
+      "from": "/services/cultivation-production-in-minnesota",
+      "to": "/cultivation-production-in-minnesota/",
+      "confirmed301": false
+    },
+    {
+      "from": "/services/Dispensary-Transportation-in-minnesota",
+      "to": "/dispensary-transportation-in-minnesota/",
+      "confirmed301": false
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "type": "Homepage",
+      "live": 1133,
+      "staging": 2239,
+      "note": "Staging: Five Services, Google reviews, hero quote form. Live text is mostly hidden by scroll animation (52 words visible at load)."
+    },
+    {
+      "path": "/services/",
+      "type": "Service hub",
+      "live": 532,
+      "staging": 567,
+      "note": "Hemp added on staging."
+    },
+    {
+      "path": "/cultivation-production-in-minnesota/",
+      "type": "Service",
+      "live": 778,
+      "staging": 863,
+      "note": null
+    },
+    {
+      "path": "/lab-sample-transport-in-minnesota/",
+      "type": "Service",
+      "live": 858,
+      "staging": 933,
+      "note": null
+    },
+    {
+      "path": "/dispensary-transportation-in-minnesota/",
+      "type": "Service",
+      "live": 1031,
+      "staging": 1116,
+      "note": null
+    },
+    {
+      "path": "/dispensary-restock-transport-in-minnesota/",
+      "type": "Service",
+      "live": null,
+      "staging": 1079,
+      "note": "New on staging. FAQPage schema."
+    },
+    {
+      "path": "/hemp-transport-in-minnesota/",
+      "type": "Service",
+      "live": null,
+      "staging": 730,
+      "note": "New on staging. Title 58 chars, FAQPage + Service schema, 28 hemp mentions."
+    },
+    {
+      "path": "/flat-rate-transport/",
+      "type": "Pricing",
+      "live": 105,
+      "staging": 1076,
+      "note": "Live has no H1. Staging fixed."
+    },
+    {
+      "path": "/on-demand-transport/",
+      "type": "Pricing",
+      "live": null,
+      "staging": 918,
+      "note": "New on staging."
+    },
+    {
+      "path": "/how-it-works/",
+      "type": "Process",
+      "live": null,
+      "staging": 1201,
+      "note": "New on staging."
+    },
+    {
+      "path": "/how-it-works/regional-routes/",
+      "type": "Process",
+      "live": null,
+      "staging": 1252,
+      "note": "New on staging."
+    },
+    {
+      "path": "/partner-program/",
+      "type": "Company",
+      "live": null,
+      "staging": 498,
+      "note": "New on staging."
+    },
+    {
+      "path": "/about-us/",
+      "type": "Company",
+      "live": 936,
+      "staging": 838,
+      "note": "OCM license number not shown yet."
+    },
+    {
+      "path": "/get-a-quote/",
+      "type": "Contact",
+      "live": null,
+      "staging": 968,
+      "note": "Replaces /contact-us/ (redirect confirmed)."
+    },
+    {
+      "path": "/contact-us/",
+      "type": "Contact",
+      "live": 306,
+      "staging": null,
+      "note": "Redirects to /get-a-quote/ on staging. Confirm it is a 301."
+    },
+    {
+      "path": "/cannabis-transport-faq/",
+      "type": "FAQ",
+      "live": 200,
+      "staging": 267,
+      "note": "FAQPage on both."
+    },
+    {
+      "path": "/locations/",
+      "type": "Locations hub",
+      "live": null,
+      "staging": 445,
+      "note": "Replaces /cannabis-transport-locations-mn/."
+    },
+    {
+      "path": "/cannabis-transport-locations-mn/",
+      "type": "Locations hub",
+      "live": 120,
+      "staging": null,
+      "note": "Redirects to /locations/ on staging. Confirm it is a 301."
+    },
+    {
+      "path": "/cannabis-transport-resources/",
+      "type": "Blog index",
+      "live": 84,
+      "staging": 1305,
+      "note": "H1 fixed on staging."
+    },
+    {
+      "path": "/quote-thank-you/",
+      "type": "Utility",
+      "live": 86,
+      "staging": null,
+      "note": "Still 200 on staging and not noindexed for production. Set noindex, drop from sitemap."
+    },
+    {
+      "path": "/privacy-policy-2/",
+      "type": "Legal",
+      "live": 309,
+      "staging": 309,
+      "note": null
+    },
+    {
+      "path": "/terms-and-conditions/",
+      "type": "Legal",
+      "live": 296,
+      "staging": 296,
+      "note": null
+    },
+    {
+      "path": "/minnesota-cannabis-cultivators-complete-guide-to-transporting-your-product/",
+      "type": "Guide",
+      "live": 1792,
+      "staging": 2007,
+      "note": "Title 103 chars on both. Shorten."
+    },
+    {
+      "path": "/the-complete-guide-to-cannabis-testing-transport-in-minnesota/",
+      "type": "Guide",
+      "live": 1273,
+      "staging": 1490,
+      "note": "Title 89 chars on both. Shorten."
+    },
+    {
+      "path": "/minnesota-cannabis-manufacturers-complete-guide-to-transporting-your-products/",
+      "type": "Guide",
+      "live": 1154,
+      "staging": 1379,
+      "note": "Title 106 chars on both. Shorten."
+    },
+    {
+      "path": "/cannabis-transport-from-grow-facility-to-dispensary-in-minnesota/",
+      "type": "Post",
+      "live": 460,
+      "staging": 654,
+      "note": null
+    },
+    {
+      "path": "/how-to-choose-a-cannabis-transport-company-in-minnesota/",
+      "type": "Post",
+      "live": 574,
+      "staging": 751,
+      "note": null
+    },
+    {
+      "path": "/cannabis-testing-labs-minnesota/",
+      "type": "Post",
+      "live": 518,
+      "staging": 716,
+      "note": null
+    },
+    {
+      "path": "/submitting-cannabis-samples-testing-minnesota/",
+      "type": "Post",
+      "live": 542,
+      "staging": 721,
+      "note": null
+    },
+    {
+      "path": "/manufacturer-to-dispensary-cannabis-transport-minnesota/",
+      "type": "Post",
+      "live": 405,
+      "staging": 604,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-compliance-checklist-for-minnesota-growers/",
+      "type": "Post",
+      "live": 539,
+      "staging": 734,
+      "note": null
+    },
+    {
+      "path": "/same-day-cannabis-transport-in-minnesota-what-cultivators-need-to-know/",
+      "type": "Post",
+      "live": 564,
+      "staging": 774,
+      "note": null
+    },
+    {
+      "path": "/how-metrc-manifests-work-for-cannabis-cultivators-in-minnesota/",
+      "type": "Post",
+      "live": 672,
+      "staging": 886,
+      "note": null
+    },
+    {
+      "path": "/minnesota-cannabis-transport-license-requirements-what-cultivators-need-to-verify/",
+      "type": "Post",
+      "live": 677,
+      "staging": 892,
+      "note": null
+    },
+    {
+      "path": "/what-minnesota-cannabis-operators-need-to-know-about-failed-test-remediation-transport/",
+      "type": "Post",
+      "live": 537,
+      "staging": 733,
+      "note": null
+    },
+    {
+      "path": "/cannabis-sample-transport-timeline-minnesota/",
+      "type": "Post",
+      "live": 505,
+      "staging": 702,
+      "note": null
+    },
+    {
+      "path": "/cannabis-lab-sample-chain-of-custody-minnesota/",
+      "type": "Post",
+      "live": 570,
+      "staging": 776,
+      "note": null
+    },
+    {
+      "path": "/required-cannabis-testing-minnesota/",
+      "type": "Post",
+      "live": 489,
+      "staging": 691,
+      "note": null
+    },
+    {
+      "path": "/b2b-cannabis-supply-chain-minnesota/",
+      "type": "Post",
+      "live": 514,
+      "staging": 713,
+      "note": null
+    },
+    {
+      "path": "/annabis-packaging-requirements-transport-minnesota/",
+      "type": "Post",
+      "live": 447,
+      "staging": 648,
+      "note": "Typo slug: 301 to a cannabis- slug at launch."
+    },
+    {
+      "path": "/multi-stop-cannabis-delivery-routes-minnesota/",
+      "type": "Post",
+      "live": 412,
+      "staging": 611,
+      "note": null
+    },
+    {
+      "path": "/what-minnesota-manufacturers-need-to-know-about-cannabis-concentrate-transport/",
+      "type": "Post",
+      "live": 468,
+      "staging": 666,
+      "note": null
+    },
+    {
+      "path": "/what-minnesota-manufacturers-need-to-know-when-transporting-infused-cannabis-products/",
+      "type": "Post",
+      "live": 454,
+      "staging": 671,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-albert-lea-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-austin-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-bemidji-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-brainerd-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-duluth-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": "Still lists Superior, WI and the \"cash\" line."
+    },
+    {
+      "path": "/cannabis-transport-in-east-grand-forks-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-faribault-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-fergus-falls-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-grand-rapids-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-hibbing-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-hutchinson-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-mankato-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-marshall-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-minneapolis-mn/",
+      "type": "City",
+      "live": 649,
+      "staging": 595,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-moorhead-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-new-ulm-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-owatonna-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-red-wing-mn/",
+      "type": "City",
+      "live": 654,
+      "staging": 601,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-rochester-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-st-cloud-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-st-paul-mn/",
+      "type": "City",
+      "live": 648,
+      "staging": 596,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-stillwater-mn/",
+      "type": "City",
+      "live": 649,
+      "staging": 597,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-winona-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    },
+    {
+      "path": "/cannabis-transport-in-worthington-mn/",
+      "type": "City",
+      "live": 676,
+      "staging": 618,
+      "note": null
+    }
+  ],
+  "plan": [
+    {
+      "id": "p0",
+      "title": "Phase 0: Launch week",
+      "goal": "Protect current rankings. The site does not go live until the indexing, domain and redirect checks pass.",
+      "groups": [
+        {
+          "name": "Before switching DNS",
+          "tasks": [
+            {
+              "id": "p0-1",
+              "text": "Export Search Console Performance (6 months, queries and pages) and note the top 20 landing pages",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p0-2",
+              "text": "Publish the hemp service page on staging",
+              "status": "done",
+              "owner": "Joshua",
+              "note": "Live on staging at /hemp-transport-in-minnesota/ (Dec 28 crawl)."
+            },
+            {
+              "id": "p0-3",
+              "text": "Production indexable: Reading setting unchecked, robots.txt allows all, no noindex meta",
+              "status": "todo",
+              "owner": "Joshua",
+              "note": "Staging correctly blocks everything today."
+            },
+            {
+              "id": "p0-4",
+              "text": "Domain search-replace: schema, logo and canonicals use goinggreentransport.com",
+              "status": "todo",
+              "owner": "Joshua",
+              "note": "Staging JSON-LD still references wpenginepowered.com (expected until deploy)."
+            },
+            {
+              "id": "p0-5",
+              "text": "Confirm redirects are 301: /contact-us/, /contact/, /cannabis-transport-locations-mn/, /author/rim/, /services/... paths",
+              "status": "doing",
+              "owner": "Joshua",
+              "note": "Redirects exist on staging; status code not yet confirmed as 301."
+            },
+            {
+              "id": "p0-6",
+              "text": "301 /annabis-packaging-requirements-transport-minnesota/ to a cannabis- slug",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p0-7",
+              "text": "Remove /quote-thank-you/ from the sitemap and noindex it",
+              "status": "todo",
+              "owner": "Joshua"
+            }
+          ]
+        },
+        {
+          "name": "Launch day",
+          "tasks": [
+            {
+              "id": "p0-8",
+              "text": "Crawl production: every old URL returns 200 or a single 301",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p0-9",
+              "text": "Spot-check self-referencing canonicals (home, post, city, service)",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p0-10",
+              "text": "Submit sitemap_index.xml to Search Console and Bing",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p0-11",
+              "text": "Request indexing: home, /services/, /get-a-quote/, hemp page",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p0-12",
+              "text": "Update Google Business Profile: website link and services (add hemp)",
+              "status": "todo",
+              "owner": "Hans"
+            }
+          ]
+        },
+        {
+          "name": "Weeks 1-4",
+          "tasks": [
+            {
+              "id": "p0-13",
+              "text": "Check Search Console Pages and 404 reports daily for 2 weeks, then weekly",
+              "status": "todo",
+              "owner": "Hans"
+            },
+            {
+              "id": "p0-14",
+              "text": "Compare clicks for the top 20 pages against the baseline each Monday",
+              "status": "todo",
+              "owner": "Hans"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "title": "Phase 1: Days 1-30",
+      "goal": "Technical fixes from the staging crawl, and hemp as a fifth service.",
+      "groups": [
+        {
+          "name": "Hemp pillar",
+          "tasks": [
+            {
+              "id": "p1-1",
+              "text": "Hemp service page at /hemp-transport-in-minnesota/",
+              "status": "done",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p1-2",
+              "text": "Hemp Service schema, sitewide OfferCatalog and knowsAbout",
+              "status": "done",
+              "owner": "Joshua",
+              "note": "Hemp Transport offer and knowsAbout hemp found in staging JSON-LD."
+            },
+            {
+              "id": "p1-3",
+              "text": "Hemp on homepage, menu, footer and /services/",
+              "status": "done",
+              "owner": "Joshua",
+              "note": "Homepage reads \"Five Services\"; footer and /services/ mention hemp."
+            },
+            {
+              "id": "p1-4",
+              "text": "Rewrite the hemp FAQ answer and add 3-4 hemp questions with FAQPage schema",
+              "status": "doing",
+              "owner": "Joshua",
+              "note": "FAQ answer now links to Hemp Transport; extra questions not added yet."
+            },
+            {
+              "id": "p1-5",
+              "text": "OCM written confirmation that the transporter license covers advertised LPHE products",
+              "status": "todo",
+              "owner": "Owners"
+            }
+          ]
+        },
+        {
+          "name": "SEO fixes",
+          "tasks": [
+            {
+              "id": "p1-6",
+              "text": "Alt text on every meaningful image; alt=\"\" on decorative",
+              "status": "done",
+              "owner": "Joshua",
+              "note": "Dec 28 crawl: no image on staging is missing an alt attribute."
+            },
+            {
+              "id": "p1-7",
+              "text": "Footer service links point to service pages, not /services/#anchors",
+              "status": "done",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p1-8",
+              "text": "Shorten the 3 guide titles to under 60 characters",
+              "status": "todo",
+              "owner": "Joshua",
+              "note": "Still 89, 103 and 106 characters."
+            },
+            {
+              "id": "p1-9",
+              "text": "Remove \"Superior, WI\" from Duluth and resolve the city-page \"cash\" line",
+              "status": "todo",
+              "owner": "Joshua",
+              "note": "Both still on staging Duluth page."
+            }
+          ]
+        },
+        {
+          "name": "GEO fixes",
+          "tasks": [
+            {
+              "id": "p1-10",
+              "text": "Add the LinkedIn company page to Organization sameAs",
+              "status": "todo",
+              "owner": "Joshua",
+              "note": "sameAs has Facebook, Instagram, Google Maps; LinkedIn missing."
+            },
+            {
+              "id": "p1-11",
+              "text": "Show the OCM transporter license number in the footer and on About",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p1-12",
+              "text": "Ask OCM to correct \"Goint Green Transport LLC\" on the state record",
+              "status": "todo",
+              "owner": "Owners"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Phase 2: Days 30-60",
+      "goal": "Fix near-duplicate city pages and anonymous authorship; build hemp content.",
+      "groups": [
+        {
+          "name": "City pages (24)",
+          "tasks": [
+            {
+              "id": "p2-1",
+              "text": "Wave 1 rewrites: Minneapolis, St. Paul, Rochester, Duluth, St. Cloud, Mankato, Moorhead, Bemidji",
+              "status": "todo",
+              "owner": "Hans + Joshua"
+            },
+            {
+              "id": "p2-2",
+              "text": "Wave 2 rewrites: remaining 16 cities",
+              "status": "todo",
+              "owner": "Hans + Joshua"
+            },
+            {
+              "id": "p2-3",
+              "text": "250+ unique words per city: nearby operators and labs, route day, drive time, local FAQ",
+              "status": "todo",
+              "owner": "Hans + Joshua"
+            }
+          ]
+        },
+        {
+          "name": "Authorship",
+          "tasks": [
+            {
+              "id": "p2-4",
+              "text": "Author profiles for Jessica Hegge and Larissa Eller",
+              "status": "todo",
+              "owner": "Jessica + Larissa"
+            },
+            {
+              "id": "p2-5",
+              "text": "Reassign all posts and guides from \"Rim\" to a named author",
+              "status": "todo",
+              "owner": "Joshua",
+              "note": "Article schema still names Person \"Rim\"."
+            },
+            {
+              "id": "p2-6",
+              "text": "Person schema with jobTitle, worksFor and sameAs",
+              "status": "todo",
+              "owner": "Joshua"
+            }
+          ]
+        },
+        {
+          "name": "Hemp content",
+          "tasks": [
+            {
+              "id": "p2-7",
+              "text": "THC beverage transport landing page",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p2-8",
+              "text": "Hemp Edible Manufacturer's Complete Guide to Transport",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p2-9",
+              "text": "Link hemp pages from the manufacturer guide and infused-products post",
+              "status": "doing",
+              "owner": "Joshua",
+              "note": "Both pages now mention hemp on staging; confirm the links."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Phase 3: Days 60-90",
+      "goal": "Give AI engines and answer boxes something specific to quote, and build outside signals.",
+      "groups": [
+        {
+          "name": "AEO formatting",
+          "tasks": [
+            {
+              "id": "p3-1",
+              "text": "40-60 word answer paragraph under the H1 of every post and guide",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p3-2",
+              "text": "2-3 question-phrased H2s per post",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p3-3",
+              "text": "\"Who can transport what\" comparison table",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p3-4",
+              "text": "HowTo schema on /how-it-works/ and the sample-submission post",
+              "status": "todo",
+              "owner": "Joshua"
+            }
+          ]
+        },
+        {
+          "name": "Original data and outside signals",
+          "tasks": [
+            {
+              "id": "p3-5",
+              "text": "\"By the numbers\" block from real transport-app data",
+              "status": "todo",
+              "owner": "Joshua"
+            },
+            {
+              "id": "p3-6",
+              "text": "Ask every active customer for a Google review; reply to all",
+              "status": "todo",
+              "owner": "Hans"
+            },
+            {
+              "id": "p3-7",
+              "text": "List on 3-5 Minnesota cannabis directories with consistent NAP",
+              "status": "todo",
+              "owner": "Hans"
+            },
+            {
+              "id": "p3-8",
+              "text": "Pitch one trade-outlet article on hemp logistics",
+              "status": "todo",
+              "owner": "Hans"
+            },
+            {
+              "id": "p3-9",
+              "text": "Re-run the full SEO/GEO/AEO audit at day 90",
+              "status": "todo",
+              "owner": "Joshua"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "posts": {
+    "forward": [
+      {
+        "date": "2026-12-01",
+        "title": "Federal Hemp Ban on Dec. 11: What Changes for Minnesota Hemp Businesses",
+        "kind": "New",
+        "status": "todo"
+      },
+      {
+        "date": "2026-12-04",
+        "title": "On-Demand or Flat-Rate? Choosing How to Book Cannabis Transport",
+        "kind": "New",
+        "status": "todo"
+      },
+      {
+        "date": "2026-12-08",
+        "title": "How Metrc Manifests Work (screenshot walkthrough)",
+        "kind": "Refresh",
+        "status": "todo"
+      },
+      {
+        "date": "2026-12-15",
+        "title": "After Dec. 11: What Actually Changed for Minnesota Hemp Transport",
+        "kind": "New",
+        "status": "todo"
+      },
+      {
+        "date": "2026-12-22",
+        "title": "Minnesota Cannabis Transporter License: How to Verify a Transporter",
+        "kind": "Refresh",
+        "status": "todo"
+      },
+      {
+        "date": "2027-01-05",
+        "title": "Minnesota's New Macrobusiness License: Transport for Multi-Store Operators",
+        "kind": "New",
+        "status": "todo"
+      },
+      {
+        "date": "2027-01-12",
+        "title": "Minnesota Cannabis Transport Rules for Licensed Businesses (2027)",
+        "kind": "New",
+        "status": "todo"
+      },
+      {
+        "date": "2027-01-19",
+        "title": "Minnesota Hemp Edible Manufacturer's Complete Guide to Transport",
+        "kind": "New",
+        "status": "todo"
+      },
+      {
+        "date": "2027-01-26",
+        "title": "Minnesota Cannabis Testing Labs in 2027",
+        "kind": "Refresh",
+        "status": "todo"
+      },
+      {
+        "date": "2027-02-16",
+        "title": "Cannabis Packaging Requirements for Transport (2027 update)",
+        "kind": "Refresh",
+        "status": "todo"
+      },
+      {
+        "date": "2027-02-23",
+        "title": "THC Seltzer Distribution in Minnesota",
+        "kind": "New",
+        "status": "todo"
+      }
+    ],
+    "backdated": [
+      {
+        "date": "2026-06-09",
+        "title": "Self-Transport of Testing Samples Starts June 1",
+        "status": "todo"
+      },
+      {
+        "date": "2026-06-23",
+        "title": "When a Testing Lab Closes: Rerouting Cannabis Sample Runs",
+        "status": "todo"
+      },
+      {
+        "date": "2026-07-14",
+        "title": "Minnesota's 2026 Cannabis Law: What Changes for Transport",
+        "status": "todo"
+      },
+      {
+        "date": "2026-07-28",
+        "title": "The Federal Hemp Ban: What Minnesota THC Drink Makers Should Plan For",
+        "status": "todo"
+      },
+      {
+        "date": "2026-08-11",
+        "title": "Hemp and Cannabis Licenses Can Now Be Held Together",
+        "status": "todo"
+      },
+      {
+        "date": "2026-08-25",
+        "title": "How Cannabis Transport Is Priced in Minnesota",
+        "status": "todo"
+      },
+      {
+        "date": "2026-09-08",
+        "title": "Can You Transport Cannabis Across State Lines?",
+        "status": "todo"
+      },
+      {
+        "date": "2026-09-22",
+        "title": "Minnesota's Cannabis Market at One Year: 95 New Cultivators",
+        "status": "todo"
+      },
+      {
+        "date": "2026-10-06",
+        "title": "How to Prepare Your Facility for a Cannabis Pickup",
+        "status": "todo"
+      },
+      {
+        "date": "2026-10-20",
+        "title": "THC Drinks After Dec. 11: Planning In-State Hemp Distribution",
+        "status": "todo"
+      },
+      {
+        "date": "2026-11-03",
+        "title": "Cannabis Transport for Microbusinesses and Mezzobusinesses",
+        "status": "todo"
+      },
+      {
+        "date": "2026-11-17",
+        "title": "Supply Chains Merge Jan. 1: OCM's Nov. 6 Guidance and Metrc",
+        "status": "todo"
+      }
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-28",
+      "text": "Tracker created. Recrawled live (59 URLs) and staging (64 URLs). Hemp page, hemp schema, Five Services and footer links confirmed done on staging."
+    },
+    {
+      "date": "2026-11-21",
+      "text": "Keyword map, post calendar and backdated plan built."
+    },
+    {
+      "date": "2026-11-20",
+      "text": "Full SEO/GEO/AEO audit of live and staging."
+    }
+  ]
+}

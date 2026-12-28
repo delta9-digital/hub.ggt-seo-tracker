@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GGT SEO Tracker: Staging vs Live and the Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#133F2D;--forest-deep:#0d2c20;--highlight:#BBFD6A;--olive:#61724B;--cream:#EFE8D8;--paper:#FBF8EF;--gold:#C9A66B;--gray:#8E918F;--ink:#15271d;--red:#c2553d;--amber:#c9922e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--forest);color:var(--cream);font:15px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--highlight);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 96px}
+header{padding:48px 0 24px}
+.eyebrow{font:12px 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--highlight)}
+h1{font:800 clamp(34px,6vw,60px)/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;margin:10px 0}
+h1 span{color:var(--highlight)}
+.tag{font:13px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.lede{max-width:720px;color:rgba(239,232,216,.86);font-size:16px}
+.meta{font:11px 'DM Mono',monospace;letter-spacing:.08em;color:rgba(239,232,216,.6);margin-top:14px}
+.meta a{color:var(--gold)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--forest);display:flex;gap:6px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(201,166,107,.35);margin-bottom:28px}
+nav.tabs button{font:12px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--cream);border:1px solid rgba(201,166,107,.4);border-radius:999px;padding:8px 14px;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--highlight);color:var(--forest-deep);border-color:var(--highlight)}
+section[hidden]{display:none}
+h2{font:800 clamp(22px,3vw,30px)/1.1 'Bricolage Grotesque',sans-serif;margin:0 0 6px}
+.sub{color:rgba(239,232,216,.78);margin:0 0 20px;max-width:760px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;border:1px solid rgba(19,63,45,.12);box-shadow:0 24px 50px -28px rgba(0,0,0,.55);overflow:hidden}
+.card-h{background:var(--forest);color:var(--cream);padding:12px 18px;border-bottom:3px solid var(--highlight);display:flex;justify-content:space-between;align-items:center;font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.card-b{padding:18px}
+.score{display:flex;gap:18px;align-items:flex-end}
+.score div{flex:1}
+.score .n{font:800 34px/1 'Bricolage Grotesque',sans-serif}
+.score .l{font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.bar{height:8px;background:#e5e0d2;border-radius:999px;overflow:hidden;margin-top:12px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--forest);border-radius:999px}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--gold)}
+.kpi .n{font:800 40px/1 'Bricolage Grotesque',sans-serif;color:var(--forest)}
+.kpi .l{font:10.5px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);margin-top:6px}
+.badge{display:inline-block;border-radius:999px;padding:3px 9px;font:10.5px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.s-good,.s-done{background:var(--highlight);color:var(--forest-deep)}
+.s-launch,.s-doing{background:var(--gold);color:var(--forest-deep)}
+.s-warn{background:#f1dfb5;color:#6b4a12}
+.s-bad,.s-blocked{background:#f3cfc5;color:#7a2a17}
+.s-todo{background:#e6e3da;color:#4c5a51}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font:10.5px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);padding:10px 12px;border-bottom:1px solid rgba(19,63,45,.18);background:#f4efe2;position:sticky;top:0}
+td{padding:10px 12px;border-bottom:1px solid rgba(19,63,45,.08);vertical-align:top}
+td.mono,.mono{font:12px 'DM Mono',monospace}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:#4c5a51;font-size:12.5px}
+.scroll{max-height:640px;overflow:auto}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.controls input,.controls select{font:13px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid rgba(201,166,107,.5);background:var(--forest-deep);color:var(--cream)}
+.phase{margin-bottom:22px}
+.phase .card-h{font-size:12px}
+.prog{display:flex;align-items:center;gap:10px;min-width:200px}
+.prog .bar{flex:1;margin:0;background:rgba(239,232,216,.2)}
+.prog .bar i{background:var(--highlight)}
+.goal{color:#36473d;margin:0 0 12px}
+.grp h4{font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-bottom:6px;border-bottom:1px solid rgba(201,166,107,.4);margin:16px 0 4px}
+.task{display:grid;grid-template-columns:96px 1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid rgba(19,63,45,.07);align-items:start}
+.task .who{font:11px 'DM Mono',monospace;color:var(--olive);white-space:nowrap}
+.task.done .txt{color:#5a6a60}
+@media(max-width:640px){.task{grid-template-columns:1fr}.task .who{white-space:normal}}
+.callout{background:var(--forest-deep);border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:14px;padding:18px 20px;margin:0 0 22px}
+.callout .t{font:11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.callout strong{color:var(--highlight)}
+.log li{margin:0 0 8px}
+.log .d{font:12px 'DM Mono',monospace;color:var(--gold);margin-right:8px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55);letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Going Green Transport · Website relaunch</div>
+  <h1>SEO <span>tracker</span></h1>
+  <div class="tag">Staging vs live · SEO / GEO / AEO plan</div>
+  <p class="lede">Where the new site stands against the live one, and how far the 90-day improvement plan has come. All content on this page comes from <code>data.json</code>; change a status there and the page updates.</p>
+  <div class="meta" id="meta"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+  <button role="tab" data-tab="compare">Staging vs live</button>
+  <button role="tab" data-tab="pages">Pages</button>
+  <button role="tab" data-tab="plan">Plan</button>
+  <button role="tab" data-tab="content">Content</button>
+  <button role="tab" data-tab="log">Changelog</button>
+</nav>
+
+<section id="overview"></section>
+<section id="compare" hidden></section>
+<section id="pages" hidden></section>
+<section id="plan" hidden></section>
+<section id="content" hidden></section>
+<section id="log" hidden></section>
+
+<footer>Not indexed by search engines (robots noindex). Update <code>data.json</code> to change anything on this page.</footer>
+</div>
+
+<script>
+const LABEL={done:"Done",doing:"In progress",todo:"Not started",blocked:"Blocked",good:"Better on staging",launch:"Fix at launch",warn:"Needs work",bad:"Still an issue"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const badge=s=>`<span class="badge s-${s}">${LABEL[s]||s}</span>`;
+const fmtDate=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+function tasksOf(data){return data.plan.flatMap(p=>p.groups.flatMap(g=>g.tasks));}
+function counts(list){const c={done:0,doing:0,todo:0,blocked:0};list.forEach(t=>c[t.status]=(c[t.status]||0)+1);return c;}
+
+function renderOverview(d){
+  const all=tasksOf(d), c=counts(all);
+  const posts=[...d.posts.forward,...d.posts.backdated], pc=counts(posts);
+  const launch=d.plan[0].groups.flatMap(g=>g.tasks);
+  const lc=counts(launch);
+  const issues=d.comparison.filter(x=>x.status==="launch"||x.status==="bad");
+  return `
+  <h2>Overview</h2><p class="sub">Scores are from the Nov 20 audit. Progress is counted from the plan tasks below.</p>
+  <div class="grid g3" style="margin-bottom:16px">${d.scores.map(s=>`
+    <div class="card"><div class="card-h"><span>${s.dim}</span><span>target ${s.target}/10</span></div><div class="card-b">
+      <div class="score"><div><div class="n">${s.live}</div><div class="l">Live</div></div><div><div class="n">${s.staging}</div><div class="l">Staging</div></div><div><div class="n" style="color:var(--olive)">${s.target}</div><div class="l">Target</div></div></div>
+      <div class="bar" title="Staging vs target"><i style="width:${s.staging*10}%"></i><b style="left:${s.target*10}%"></b></div>
+    </div></div>`).join("")}</div>
+  <div class="grid g4" style="margin-bottom:24px">
+    <div class="card"><div class="card-b kpi"><div class="n">${pct(c.done,all.length)}%</div><div class="l">Plan tasks done (${c.done} of ${all.length})</div></div></div>
+    <div class="card"><div class="card-b kpi"><div class="n">${lc.done} / ${launch.length}</div><div class="l">Launch-week tasks done</div></div></div>
+    <div class="card"><div class="card-b kpi"><div class="n">${c.doing}</div><div class="l">Tasks in progress</div></div></div>
+    <div class="card"><div class="card-b kpi"><div class="n">${pc.done} / ${posts.length}</div><div class="l">Posts published</div></div></div>
+  </div>
+  <div class="callout"><div class="t">Before launch</div>
+    ${issues.map(i=>`<div style="margin:4px 0">${badge(i.status)} <strong>${esc(i.signal)}</strong>: ${esc(i.staging)}${i.note?`. ${esc(i.note)}`:""}</div>`).join("")}
+  </div>`;
+}
+
+function renderCompare(d){
+  return `<h2>Staging vs live</h2><p class="sub">Site-wide signals from the crawl on ${fmtDate(d.meta.lastCrawl)}.</p>
+  <div class="legend">${["good","launch","warn","bad"].map(badge).join("")}</div>
+  <div class="card"><div class="scroll"><table>
+  <thead><tr><th>Signal</th><th>Live</th><th>Staging</th><th>Status</th><th>Note</th></tr></thead>
+  <tbody>${d.comparison.map(r=>`<tr><td><strong>${esc(r.signal)}</strong></td><td>${esc(r.live)}</td><td>${esc(r.staging)}</td><td>${badge(r.status)}</td><td class="note">${esc(r.note||"")}</td></tr>`).join("")}</tbody></table></div></div>
+  <h2 style="margin-top:32px">Redirects to confirm</h2><p class="sub">Retired live URLs and where staging sends them. Flip <code>confirmed301</code> to true once a header check shows 301.</p>
+  <div class="card"><table><thead><tr><th>From</th><th>To</th><th>301 confirmed</th></tr></thead>
+  <tbody>${d.redirects.map(r=>`<tr><td class="mono">${esc(r.from)}</td><td class="mono">${esc(r.to)}</td><td>${badge(r.confirmed301?"done":"todo")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderPages(d){
+  const types=[...new Set(d.pages.map(p=>p.type))];
+  return `<h2>Pages</h2><p class="sub">Every URL in either sitemap, with visible word counts. Blank means the page does not exist on that site.</p>
+  <div class="controls"><input id="pq" placeholder="Filter by URL" aria-label="Filter pages"><select id="pt" aria-label="Page type"><option value="">All types</option>${types.map(t=>`<option>${esc(t)}</option>`).join("")}</select>
+  <select id="ps" aria-label="Where"><option value="">Both sites</option><option value="new">New on staging</option><option value="gone">Live only</option><option value="note">Has a note</option></select></div>
+  <div class="card"><div class="scroll"><table><thead><tr><th>URL</th><th>Type</th><th class="num">Live words</th><th class="num">Staging words</th><th>Note</th></tr></thead><tbody id="pbody"></tbody></table></div></div>`;
+}
+function fillPages(d){
+  const q=document.getElementById("pq").value.toLowerCase(), t=document.getElementById("pt").value, s=document.getElementById("ps").value;
+  const rows=d.pages.filter(p=>(!q||p.path.includes(q))&&(!t||p.type===t)&&(!s||(s==="new"&&p.live==null)||(s==="gone"&&p.staging==null)||(s==="note"&&p.note)));
+  document.getElementById("pbody").innerHTML=rows.map(p=>`<tr><td class="mono"><a href="${d.meta.staging}${p.path}" target="_blank" rel="noopener">${esc(p.path)}</a></td><td>${esc(p.type)}</td><td class="num">${p.live??""}</td><td class="num">${p.staging??""}</td><td class="note">${esc(p.note||"")}</td></tr>`).join("");
+}
+
+function renderPlan(d){
+  return `<h2>The plan</h2><p class="sub">From the <a href="${d.meta.planDoc}" style="color:var(--gold)">improvement plan doc</a>. Statuses: ${["done","doing","todo","blocked"].map(badge).join(" ")}</p>
+  ${d.plan.map(p=>{const ts=p.groups.flatMap(g=>g.tasks), c=counts(ts);
+   return `<div class="card phase"><div class="card-h"><span>${esc(p.title)}</span><span class="prog"><span>${c.done}/${ts.length}</span><span class="bar"><i style="width:${pct(c.done,ts.length)}%"></i></span></span></div><div class="card-b">
+   <p class="goal">${esc(p.goal)}</p>
+   ${p.groups.map(g=>`<div class="grp"><h4>${esc(g.name)}</h4>${g.tasks.map(t=>`<div class="task ${t.status}"><div>${badge(t.status)}</div><div class="txt">${esc(t.text)}${t.note?`<div class="note">${esc(t.note)}</div>`:""}</div><div class="who">${esc(t.owner||"")}</div></div>`).join("")}</div>`).join("")}
+   </div></div>`}).join("")}`;
+}
+
+function renderContent(d){
+  const today=new Date().toISOString().slice(0,10);
+  const row=(p,kind)=>{const late=p.status!=="done"&&p.date<today&&kind==="forward";
+    return `<tr><td class="mono">${fmtDate(p.date)}${late?` <span class="badge s-bad">late</span>`:""}</td><td>${esc(p.title)}</td><td>${esc(p.kind||"Backdated")}</td><td>${badge(p.status)}</td></tr>`;};
+  return `<h2>Content</h2><p class="sub">Forward calendar and the backdated archive plan. Facts and sources for each post live in the <a href="${d.meta.keywordSheet}" style="color:var(--gold)">keyword map sheet</a>.</p>
+  <div class="card" style="margin-bottom:22px"><div class="card-h"><span>Forward calendar</span><span>${counts(d.posts.forward).done}/${d.posts.forward.length} published</span></div>
+  <table><thead><tr><th>Publish by</th><th>Title</th><th>Kind</th><th>Status</th></tr></thead><tbody>${d.posts.forward.map(p=>row(p,"forward")).join("")}</tbody></table></div>
+  <div class="card"><div class="card-h"><span>Backdated archive (Jun to Nov 2026)</span><span>${counts(d.posts.backdated).done}/${d.posts.backdated.length} published</span></div>
+  <table><thead><tr><th>Post date</th><th>Title</th><th>Kind</th><th>Status</th></tr></thead><tbody>${d.posts.backdated.map(p=>row(p,"back")).join("")}</tbody></table></div>`;
+}
+
+function renderLog(d){
+  return `<h2>Changelog</h2><p class="sub">Add a line to <code>changelog</code> in data.json each time something ships.</p>
+  <ul class="log">${d.changelog.map(e=>`<li><span class="d">${fmtDate(e.date)}</span>${esc(e.text)}</li>`).join("")}</ul>`;
+}
+
+function tabs(){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+    document.querySelectorAll("main section, body section").forEach(s=>s.hidden=s.id!==b.dataset.tab);
+    history.replaceState(null,"","#"+b.dataset.tab);
+  }));
+  const h=location.hash.slice(1); const b=document.querySelector(`nav.tabs button[data-tab="${h}"]`); if(b) b.click();
+}
+
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  document.getElementById("meta").innerHTML=`Last crawl ${fmtDate(d.meta.lastCrawl)} · Updated ${fmtDate(d.meta.lastUpdated)} · <a href="${d.meta.live}">live</a> · <a href="${d.meta.staging}">staging</a>`;
+  overview.innerHTML=renderOverview(d); compare.innerHTML=renderCompare(d); pages.innerHTML=renderPages(d);
+  plan.innerHTML=renderPlan(d); content.innerHTML=renderContent(d); log.innerHTML=renderLog(d);
+  ["pq","pt","ps"].forEach(id=>document.getElementById(id).addEventListener("input",()=>fillPages(d)));
+  fillPages(d); tabs();
+}).catch(e=>{document.getElementById("overview").innerHTML=`<p>Could not load data.json: ${esc(e.message)}</p>`});
+</script>
+</body>
+</html>
