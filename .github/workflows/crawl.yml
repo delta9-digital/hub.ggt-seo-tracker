@@ -1,8 +1,11 @@
 name: Weekly crawl
 
+# Schedule disabled 2026-12-28: the live site (GoDaddy cPanel) answers GitHub runner IPs
+# with a bot-challenge page ("One moment, please..."), so only staging could be crawled.
+# Run `npm run crawl` locally instead. Re-enable by restoring the schedule block:
+#   schedule:
+#     - cron: "13 14 * * 1" # Mondays 14:13 UTC, about 8 am Central
 on:
-  schedule:
-    - cron: "13 14 * * 1" # Mondays 14:13 UTC, about 8 am Central
   workflow_dispatch:
 
 permissions:

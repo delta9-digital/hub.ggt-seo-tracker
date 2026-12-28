@@ -12,7 +12,7 @@
 // browser so the crawl doesn't show up as traffic in the client's GA.
 
 import { chromium } from "playwright";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -53,6 +53,7 @@ async function get(url, opts = {}) {
   }
 }
 
+const challenge = (html) => /One moment, please|request is being verified|Just a moment\.\.\./i.test(html);
 const locs = (xml) =>
   // <url><loc> and <sitemap><loc> only; image:loc entries are namespaced and don't match.
   [...xml.matchAll(/<(?:url|sitemap)>\s*<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) =>
@@ -62,15 +63,21 @@ const locs = (xml) =>
 async function readSitemaps(base) {
   const res = await get(`${base}/sitemap_index.xml`);
   if (!res.ok) throw new Error(`sitemap_index.xml returned ${res.status}`);
-  const children = locs(await res.text()).filter((u) => !SKIP_SITEMAPS.test(u));
+  const xml = await res.text();
+  // Bot-challenge pages (Imunify360 "One moment, please...") come back as 200 HTML.
+  if (!/<sitemapindex/i.test(xml)) throw new Error(`sitemap_index.xml is not a sitemap (${challenge(xml) ? "bot challenge page" : xml.slice(0, 60)})`);
+  const children = locs(xml).filter((u) => !SKIP_SITEMAPS.test(u));
   const urls = [];
   for (const child of children) {
     await sleep(PAUSE_MS);
     const r = await get(child);
     if (!r.ok) throw new Error(`${child} returned ${r.status}`);
     const kind = path.basename(new URL(child).pathname).replace(/-sitemap\d*\.xml$/, "");
-    for (const u of locs(await r.text())) urls.push({ url: u, sitemap: kind });
+    const body = await r.text();
+    if (!/<urlset/i.test(body)) throw new Error(`${child} is not a sitemap${challenge(body) ? " (bot challenge page)" : ""}`);
+    for (const u of locs(body)) urls.push({ url: u, sitemap: kind });
   }
+  if (!urls.length) throw new Error("sitemaps list no URLs");
   return { children, urls };
 }
 
@@ -156,7 +163,8 @@ async function crawlPage(page, url) {
 async function crawlSite(browser, base, label) {
   log(`\n== ${label}: ${base}`);
   const robotsRes = await get(`${base}/robots.txt`);
-  const robotsTxt = robotsRes.ok ? await robotsRes.text() : null;
+  const robotsBody = robotsRes.ok ? await robotsRes.text() : "";
+  const robotsTxt = /^\s*</.test(robotsBody) || !robotsRes.ok ? null : robotsBody;
   const { children, urls } = await readSitemaps(base);
   log(`  ${children.length} sitemaps, ${urls.length} URLs`);
   const ctx = await browser.newContext({ userAgent: UA, viewport: { width: 1366, height: 900 } });
@@ -172,6 +180,9 @@ async function crawlSite(browser, base, label) {
     await sleep(PAUSE_MS);
   }
   await ctx.close();
+  // Refuse a crawl that mostly hit errors or challenge pages, so it can't overwrite good data.
+  const bad = pages.filter((p) => p.status !== 200 || challenge(p.title || "")).length;
+  if (bad > Math.max(2, pages.length * 0.2)) throw new Error(`${bad} of ${pages.length} pages failed or were bot challenges`);
   return { base, robotsTxt, sitemaps: children, urlCount: urls.length, paths: urls.map((u) => new URL(u.url).pathname), pages };
 }
 
@@ -217,7 +228,7 @@ function summarize(site, typeOf) {
   const metaKeys = Object.entries(robotsMeta).sort((a, b) => b[1] - a[1]);
   const metaText =
     metaKeys.length === 1 ? metaKeys[0][0] : metaKeys.map(([k, c]) => `${k} on ${c}`).join(", ");
-  const indexing = `${metaText}; robots.txt ${disallowsAll(site.robotsTxt) ? "Disallow: /" : "allows all"}`;
+  const indexing = `${metaText}; robots.txt ${site.robotsTxt == null ? "not read" : disallowsAll(site.robotsTxt) ? "Disallow: /" : "allows all"}`;
 
   const selfCanon = tally((p) => p.canonical && normPath(new URL(p.canonical).pathname) === normPath(new URL(p.finalUrl).pathname) && sameHost(p.canonical, p.finalUrl));
   const noCanon = tally((p) => !p.canonical);
@@ -384,7 +395,9 @@ if (DRY) {
     log("\nWrote data.json");
   } else {
     await mkdir(path.join(ROOT, "crawls"), { recursive: true });
-    const out = path.join(ROOT, "crawls", `${crawlDate}.json`);
+    // Never overwrite an earlier crawl from the same day; add -2, -3, ...
+    let out = path.join(ROOT, "crawls", `${crawlDate}.json`);
+    for (let i = 2; await access(out).then(() => true, () => false); i++) out = path.join(ROOT, "crawls", `${crawlDate}-${i}.json`);
     await writeFile(out, JSON.stringify({ date: crawlDate, sites, redirectChecks }, null, 2) + "\n");
     log(`\nWrote data.json and ${path.relative(ROOT, out)}`);
   }

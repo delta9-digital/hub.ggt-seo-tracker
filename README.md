@@ -30,4 +30,6 @@ Search engines are blocked (`robots.txt` and a noindex meta tag).
 
 The crawl is read-only (GETs, one at a time, 500 ms apart) and blocks analytics/ads requests so it doesn't show up as traffic. If a site's sitemap can't be read (for example once the WP Engine staging is gone), that site is skipped and its existing values are kept.
 
-A GitHub Action (`.github/workflows/crawl.yml`) runs the crawl Mondays at about 8 am Central and commits any change as `chore: weekly crawl YYYY-MM-DD`. It can also be run by hand from the Actions tab.
+A GitHub Action (`.github/workflows/crawl.yml`) can run the crawl and commit any change as `chore: weekly crawl YYYY-MM-DD`. **Its weekly schedule is off:** the live site (GoDaddy cPanel) serves GitHub's runner IPs a bot-challenge page ("One moment, please..."), so from Actions only staging can be crawled. Run `npm run crawl` locally (about 20 minutes) and push. The Action can still be started by hand from the Actions tab; when the live site blocks it, the script skips live and keeps its existing values.
+
+`node scripts/crawl.mjs --from crawls/YYYY-MM-DD.json` rebuilds `data.json` from a saved crawl without hitting the sites. A second crawl on the same day is saved as `YYYY-MM-DD-2.json`.
