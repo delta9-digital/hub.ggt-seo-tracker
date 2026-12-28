@@ -92,6 +92,17 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .total{font:800 44px/1 'Bricolage Grotesque',sans-serif;color:var(--forest)}
 .total small{font-size:18px;color:var(--olive)}
 .dl a{color:var(--gold);margin-right:16px}
+.s-u-better{background:var(--highlight);color:var(--forest-deep)}
+.s-u-same{background:#f1dfb5;color:#6b4a12}
+.s-u-worse{background:#f3cfc5;color:#7a2a17}
+.s-tag{background:#e3ecd6;color:var(--forest);margin-left:6px;text-transform:none;letter-spacing:0}
+.task{scroll-margin-top:90px}
+.task.flash{background:#eef6dc;border-radius:8px;transition:background .6s}
+.audit-block{margin-top:44px;padding-top:28px;border-top:1px solid rgba(201,166,107,.35)}
+.uix td{width:auto}.uix td:first-child{width:18%}
+.uix .tot td{font-weight:600;background:#f4efe2}
+.fixes a{color:var(--forest);font-weight:500}
+.fixes .mono{white-space:nowrap}
 footer{margin-top:48px;font:11px 'DM Mono',monospace;color:rgba(239,232,216,.55);letter-spacing:.06em}
 </style>
 </head>
@@ -143,11 +154,11 @@ function renderOverview(d){
   const lc=counts(launch);
   const issues=d.comparison.filter(x=>x.status==="launch"||x.status==="bad");
   return `
-  <h2>Overview</h2><p class="sub">Scores are from the Nov 20 audit. Progress is counted from the plan tasks below.</p>
-  <div class="grid g3" style="margin-bottom:16px">${d.scores.map(s=>`
-    <div class="card"><div class="card-h"><span>${s.dim}</span><span>target ${s.target}/10</span></div><div class="card-b">
-      <div class="score"><div><div class="n">${s.live}</div><div class="l">Production (current)</div></div><div><div class="n">${s.staging}</div><div class="l">Staging (new)</div></div><div><div class="n" style="color:var(--olive)">${s.target}</div><div class="l">Target</div></div></div>
-      <div class="bar" title="Staging (new) vs target"><i style="width:${s.staging*10}%"></i><b style="left:${s.target*10}%"></b></div>
+  <h2>Overview</h2><p class="sub">SEO, GEO and AEO scores are from the Nov 20 audit, UI/UX from the Dec 28 audit (see Audits). Progress is counted from the plan tasks below.</p>
+  <div class="grid ${d.scores.length>3?"g4":"g3"}" style="margin-bottom:16px">${d.scores.map(s=>`
+    <div class="card"><div class="card-h"><span>${esc(s.dim)}</span><span>${s.target!=null?`target ${s.target}/10`:"out of 10"}</span></div><div class="card-b">
+      <div class="score"><div><div class="n">${s.live}</div><div class="l">Production (current)</div></div><div><div class="n">${s.staging}</div><div class="l">Staging (new)</div></div>${s.target!=null?`<div><div class="n" style="color:var(--olive)">${s.target}</div><div class="l">Target</div></div>`:""}</div>
+      <div class="bar" title="Staging (new)${s.target!=null?" vs target":""}"><i style="width:${s.staging*10}%"></i>${s.target!=null?`<b style="left:${s.target*10}%"></b>`:""}</div>
     </div></div>`).join("")}</div>
   <div class="grid g4" style="margin-bottom:24px">
     <div class="card"><div class="card-b kpi"><div class="n">${pct(c.done,all.length)}%</div><div class="l">Plan tasks done (${c.done} of ${all.length})</div></div></div>
@@ -172,9 +183,14 @@ function renderCompare(d){
 }
 
 function renderAudits(d){
-  const a=d.audits; if(!a) return "<p>No audits in data.json.</p>";
+  const list=Array.isArray(d.audits)?d.audits:d.audits?[d.audits]:[];
+  const seo=list.find(a=>a.kind==="seo"||!a.kind), ux=list.find(a=>a.kind==="uiux");
+  if(!seo&&!ux) return "<p>No audits in data.json.</p>";
+  return (seo?renderSeoAudit(seo):"")+(ux?renderUxAudit(ux,d):"");
+}
+function renderSeoAudit(a){
   const S=a.sites, dims=Object.keys(S.live.scores), sum=o=>Object.values(o).reduce((x,y)=>x+y,0);
-  const cell=(c,cls="")=>`<td class="${cls}">${c&&c.s?badge("a-"+c.s):""}<span class="f${c&&c.t?"":" none"}">${c&&c.t?esc(c.t):"—"}</span></td>`;
+  const cell=(c,cls="")=>`<td class="${cls}">${c&&c.s?badge("a-"+c.s):""}<span class="f${c&&c.t?"":" none"}">${c&&c.t?esc(c.t):""}</span></td>`;
   const site=k=>`<div class="card"><div class="card-h"><span>${esc(S[k].label)} · ${esc(S[k].host)}</span><span>${S[k].pages} URLs</span></div><div class="card-b">
     <div class="score"><div><div class="total">${sum(S[k].scores)}<small>/30</small></div><div class="l">Combined</div></div>${dims.map(x=>`<div><div class="n">${S[k].scores[x]}</div><div class="l">${x}</div></div>`).join("")}</div>
     <p class="note" style="margin:14px 0 0">${esc(S[k].summary)}</p></div></div>`;
@@ -190,6 +206,35 @@ function renderAudits(d){
     <thead><tr><th>Signal</th><th>Production (current) · ${fmtDate(a.date)}</th><th>Staging (new) · ${fmtDate(a.date)}</th><th>Now · ${fmtDate(a.nowDate)}</th></tr></thead><tbody>
     ${sec.rows.map(r=>`<tr data-open="${open(r)}" data-fixed="${!!(r.now&&r.now.s==="good"&&r.staging&&r.staging.s&&r.staging.s!=="good")}"><td><strong>${esc(r.signal)}</strong></td>${cell(r.live)}${cell(r.staging)}${cell(r.now,"now")}</tr>`).join("")}
     </tbody></table></div></div>`).join("")}</div>`;
+}
+function renderUxAudit(a,d){
+  const P="Production (current)", S="Staging (new)";
+  const tasks=Object.fromEntries(tasksOf(d).map(t=>[t.id,t]));
+  const cmp=(l,s)=>s>l?["u-better","Better"]:s<l?["u-worse","Worse"]:["u-same","Same"];
+  const chg=(l,s)=>{const [k,t]=cmp(l,s);return `<span class="badge s-${k}">${t}</span>`;};
+  const fixes=a.fixes.map(f=>{const t=tasks[f.task];
+    return `<tr><td class="mono">${esc(f.id)}</td><td>${esc(f.when)}</td><td>${t?`<a href="#task-${esc(t.id)}">${esc(t.text)}</a>${t.id!==f.id?`<div class="note">Tracked as ${esc(t.id)} from the SEO audit</div>`:""}`:`<span class="note">Task ${esc(f.task)} not found in the plan</span>`}</td><td>${t?badge(t.status):""}</td></tr>`;}).join("");
+  const done=a.fixes.filter(f=>tasks[f.task]?.status==="done").length;
+  return `<div class="audit-block" id="uiux-audit"><h2>${esc(a.title)}</h2><p class="sub">${fmtDate(a.date)} · ${esc(a.method)}${a.doc?` <a href="${esc(a.doc)}" style="color:var(--gold)">Source doc</a> (private).`:""}</p>
+  <div class="card" style="margin-bottom:16px"><div class="card-h"><span>UI/UX audit · ${fmtDate(a.date)}</span><span>out of 10</span></div><div class="card-b">
+    <div class="score" style="max-width:420px"><div><div class="total">${a.overall.live}<small>/10</small></div><div class="l">${P}</div></div><div><div class="total">${a.overall.staging}<small>/10</small></div><div class="l">${S}</div></div></div>
+    <p class="note" style="margin:14px 0 0;max-width:860px">${esc(a.summary)}</p></div></div>
+  <div class="card audit uix" style="margin-bottom:24px"><div class="card-h"><span>Scorecard</span><span>${a.scores.filter(x=>x.staging>x.live).length} of ${a.scores.length} areas better on ${S.toLowerCase()}</span></div><div class="xscroll"><table>
+    <thead><tr><th>Area</th><th class="num">${P}</th><th class="num">${S}</th><th>Change</th><th>Note</th></tr></thead><tbody>
+    ${a.scores.map(x=>`<tr><td><strong>${esc(x.area)}</strong></td><td class="num">${x.live}</td><td class="num">${x.staging}</td><td>${chg(x.live,x.staging)}</td><td class="note">${esc(x.note)}</td></tr>`).join("")}
+    <tr class="tot"><td>Overall</td><td class="num">${a.overall.live}</td><td class="num">${a.overall.staging}</td><td>${chg(a.overall.live,a.overall.staging)}</td><td></td></tr>
+    </tbody></table></div></div>
+  <div class="card audit uix" style="margin-bottom:24px"><div class="card-h"><span>Page by page</span><span>${a.pages.length} page types</span></div><div class="xscroll"><table>
+    <thead><tr><th>Page</th><th>${P}</th><th>${S}</th><th>Fix on ${S.toLowerCase()}</th></tr></thead><tbody>
+    ${a.pages.map(x=>`<tr><td><strong>${esc(x.page)}</strong></td><td>${esc(x.live)}</td><td>${esc(x.staging)}</td><td>${esc(x.fix)}</td></tr>`).join("")}
+    </tbody></table></div></div>
+  <div class="card audit uix" style="margin-bottom:24px"><div class="card-h"><span>Accessibility checks</span><span>${esc(a.accessibility.viewport)}</span></div><div class="xscroll"><table>
+    <thead><tr><th>Check</th>${a.accessibility.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+    ${a.accessibility.rows.map(r=>`<tr><td><strong>${esc(r.check)}</strong></td>${r.values.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div><div class="card-b note" style="padding-top:10px">Not covered: ${esc(a.accessibility.notCovered)}</div></div>
+  <div class="card audit uix fixes"><div class="card-h"><span>Fixes, tracked in the plan</span><span>${done} of ${a.fixes.length} done</span></div><div class="xscroll"><table>
+    <thead><tr><th>Fix</th><th>When</th><th>Plan task</th><th>Status</th></tr></thead><tbody>${fixes}</tbody></table></div></div>
+  </div>`;
 }
 function filterAudits(){
   const v=document.getElementById("af").value;
@@ -216,7 +261,7 @@ function renderPlan(d){
   ${d.plan.map(p=>{const ts=p.groups.flatMap(g=>g.tasks), c=counts(ts);
    return `<div class="card phase"><div class="card-h"><span>${esc(p.title)}</span><span class="prog"><span>${c.done}/${ts.length}</span><span class="bar"><i style="width:${pct(c.done,ts.length)}%"></i></span></span></div><div class="card-b">
    <p class="goal">${esc(p.goal)}</p>
-   ${p.groups.map(g=>`<div class="grp"><h4>${esc(g.name)}</h4>${g.tasks.map(t=>`<div class="task ${t.status}"><div>${badge(t.status)}</div><div class="txt">${esc(t.text)}${t.note?`<div class="note">${esc(t.note)}</div>`:""}</div><div class="who">${esc(t.owner||"")}</div></div>`).join("")}</div>`).join("")}
+   ${p.groups.map(g=>`<div class="grp"><h4>${esc(g.name)}</h4>${g.tasks.map(t=>`<div class="task ${t.status}" id="task-${esc(t.id)}"><div>${badge(t.status)}</div><div class="txt">${esc(t.text)}${(t.tags||[]).map(x=>`<span class="badge s-tag">${esc(x)}</span>`).join("")}${t.note?`<div class="note">${esc(t.note)}</div>`:""}</div><div class="who">${esc(t.owner||"")}</div></div>`).join("")}</div>`).join("")}
    </div></div>`}).join("")}`;
 }
 
@@ -242,7 +287,12 @@ function tabs(){
     document.querySelectorAll("main section, body section").forEach(s=>s.hidden=s.id!==b.dataset.tab);
     history.replaceState(null,"","#"+b.dataset.tab);
   }));
-  const h=location.hash.slice(1); const b=document.querySelector(`nav.tabs button[data-tab="${h}"]`); if(b) b.click();
+  const go=()=>{const h=location.hash.slice(1);
+    if(h.startsWith("task-")){const el=document.getElementById(h); if(!el) return;
+      document.querySelector('nav.tabs button[data-tab="plan"]').click();
+      el.scrollIntoView({block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),2000); return;}
+    const b=document.querySelector(`nav.tabs button[data-tab="${h}"]`); if(b) b.click();};
+  window.addEventListener("hashchange",go); go();
 }
 
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{

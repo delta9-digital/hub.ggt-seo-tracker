@@ -13,7 +13,12 @@ Everything on the page comes from `data.json`. Edit it on GitHub (pencil icon) a
 - **Redirect:** set `confirmed301` to `true` once `curl -I` shows a 301.
 - **Comparison row:** `status` is `good`, `launch`, `warn` or `bad`.
 - **Scores / crawl date:** `scores` and `meta.lastCrawl`.
-- **Audits tab:** `audits` holds the Nov 20 production and staging audits (original reports in `audits/`). Each signal has `live` (production, current), `staging` (new) and `now` cells, each `{s, t}` with `s` one of `good`, `attention`, `critical`, `missing` (or null). Update `now` and `audits.nowDate` after a crawl; the crawl script never writes `audits`.
+- **Audits tab:** `audits` is a list, one entry per audit; the tab shows the SEO audit first, then the UI/UX audit:
+  - `kind: "seo"` (`seo-2026-11-20`): the Nov 20 SEO / GEO / AEO audit, original reports in `audits/`. `sites.live` / `sites.staging` hold scores and summaries; each signal under `sections[].rows` has `live`, `staging` and `now` cells, each `{s, t}` with `s` one of `good`, `attention`, `critical`, `missing` (or null). Update `now` and `nowDate` after a crawl.
+  - `kind: "uiux"` (`uiux-2026-12-28`): the Dec 28 UI/UX audit. `overall`, `scores[]` (`area`, `live`, `staging`, `note`; the Change badge is worked out from the two numbers), `pages[]`, `accessibility` (`columns`, `rows[].values`, `notCovered`) and `fixes[]`.
+  - Each fix points at a plan task by id (`task`), and the page shows that task's current status, so update the status in `plan`, not in the audit. Three UI/UX fixes reuse existing tasks (`p1-9`, `p2-5`, `p1-11`); the rest are `ux-` tasks.
+- **Task tags:** a plan task can carry `tags` (for example `"UI/UX audit"`), shown as a small pill. Link to a task with `#task-<id>` (for example `#task-ux-1`); it opens the Plan tab at that task.
+- **Overview scores:** `scores[]` items take `dim`, `live`, `staging` and an optional `target`.
 - Bump `meta.lastUpdated` and add a line to `changelog` when something ships.
 
 Search engines are blocked (`robots.txt` and a noindex meta tag).
